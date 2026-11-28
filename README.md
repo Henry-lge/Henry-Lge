@@ -48,8 +48,8 @@ focus:     [Java, Minecraft Security, AI Agents, Self-Hosting]
       <p>
         <img src="https://img.shields.io/badge/Java-111111?style=flat-square&logo=openjdk&logoColor=8B7CF6" />
         <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-111111?style=flat-square&logo=spigotmc&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/Velocity%20%2F%20BungeeCord-111111?style=flat-square&logo=&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/Netty-111111?style=flat-square&logo=&logoColor=8B7CF6" />
+        <img src="https://img.shields.io/badge/Velocity%20%2F%20BungeeCord-111111?style=flat-square" />
+        <img src="https://img.shields.io/badge/Netty-111111?style=flat-square" />
         <img src="https://img.shields.io/badge/Spring%20Boot-111111?style=flat-square&logo=springboot&logoColor=8B7CF6" />
         <img src="https://img.shields.io/badge/React-111111?style=flat-square&logo=react&logoColor=8B7CF6" />
         <img src="https://img.shields.io/badge/TypeScript-111111?style=flat-square&logo=typescript&logoColor=8B7CF6" />
@@ -105,7 +105,11 @@ focus:     [Java, Minecraft Security, AI Agents, Self-Hosting]
 
 <p align="center">
   <img height="170" src="https://github-readme-stats-three-ashen-19.vercel.app/api?username=Henry-lge&commits_year=2026&cb=20261123&hide=contribs&cache_seconds=1800&show_icons=true&hide_border=true&bg_color=0d1117&title_color=8B7CF6&icon_color=8B7CF6&text_color=c9d1d9&rank_icon=github" />
-  <img height="170" src="https://github-readme-stats-three-ashen-19.vercel.app/api/top-langs/?username=Henry-lge&cache_seconds=1800&layout=compact&hide_border=true&bg_color=0d1117&title_color=8B7CF6&text_color=c9d1d9" />
+  <img height="170" src="stats/languages.svg" alt="Meistgenutzte Sprachen" />
+</p>
+
+<p align="center">
+  <img src="stats/code.svg" width="100%" alt="Code-Statistik" />
 </p>
 
 <p align="center">

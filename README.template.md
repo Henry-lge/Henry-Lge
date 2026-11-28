@@ -59,7 +59,11 @@ focus:     [Java, Minecraft Security, AI Agents, Self-Hosting]
 
 <p align="center">
   <img height="170" src="https://github-readme-stats-three-ashen-19.vercel.app/api?username=Henry-lge&commits_year=2026&cb=20261123&hide=contribs&cache_seconds=1800&show_icons=true&hide_border=true&bg_color=0d1117&title_color=8B7CF6&icon_color=8B7CF6&text_color=c9d1d9&rank_icon=github" />
-  <img height="170" src="https://github-readme-stats-three-ashen-19.vercel.app/api/top-langs/?username=Henry-lge&cache_seconds=1800&layout=compact&hide_border=true&bg_color=0d1117&title_color=8B7CF6&text_color=c9d1d9" />
+  <img height="170" src="stats/languages.svg" alt="Meistgenutzte Sprachen" />
+</p>
+
+<p align="center">
+  <img src="stats/code.svg" width="100%" alt="Code-Statistik" />
 </p>
 
 <p align="center">

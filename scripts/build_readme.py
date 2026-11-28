@@ -80,7 +80,7 @@ def project_card(p):
         lines.append("      <p>")
         lines += [
             f'        <img src="https://img.shields.io/badge/{shield_label(b["label"])}-111111'
-            f'?style=flat-square&logo={b["logo"]}&logoColor={accent}" />'
+            f'?style=flat-square' + (f'&logo={b["logo"]}&logoColor={accent}' if b.get("logo") else "") + '" />'
             for b in badges
         ]
         lines.append("      </p>")

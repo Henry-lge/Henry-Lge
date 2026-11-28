@@ -1,0 +1,40 @@
+# Einstellungen für die Statistik-Karten (scripts/github_stats.py)
+
+[repos]
+# Nur Repos dieser Accounts/Organisationen zählen (Forks werden übersprungen)
+owners = ["Henry-lge", "MoonProtect-com"]
+# Einzelne Repos ausschließen, z. B. "Henry-lge/Test"
+exclude = []
+
+[authors]
+# Commits mit diesen Autor-E-Mails zählen als "von mir geschrieben"
+emails = [
+  "contact@henry-lge.me",
+  "accounts@henry-lge.me",
+  "84977508+Henry-lge@users.noreply.github.com",
+  "Henry-lge@users.noreply.github.com",
+]
+
+[exclude]
+# Pfade (fnmatch), die nicht mitzählen: fremder, generierter oder decompilierter Code
+paths = [
+  "*net/minecraft/*", "*assets/minecraft/*",
+  "*vendor/*", "*third_party/*", "*node_modules/*",
+  "dist/*", "*/dist/*", "build/*", "*/build/*", "target/*", "*/target/*",
+  "*.min.js", "*.min.css",
+  "*package-lock.json", "*pnpm-lock.yaml", "*yarn.lock", "*Cargo.lock",
+  "*dependency-reduced-pom.xml", "*/generated/*",
+]
+
+[limits]
+# Einzelne Datei-Änderung mit mehr Zeilen = Import oder generiert → ignorieren
+max_lines_per_file_change = 3000
+# Ganzer Commit mit mehr Zeilen = Bulk-Import → ignorieren
+max_lines_per_commit = 15000
+
+[cards]
+accent = "8B7CF6"
+bg     = "0d1117"
+text   = "c9d1d9"
+top_languages = 8     # Sprachen auf der Sprach-Karte
+code_languages = 10   # Sprachen auf der Code-Statistik

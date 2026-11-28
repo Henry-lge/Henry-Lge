@@ -1,0 +1,30 @@
+name: Update stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # täglich um 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Statistik erzeugen
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: python3 scripts/github_stats.py
+      - name: Commit
+        run: |
+          git add stats/
+          git diff --cached --quiet && exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: Statistik aktualisiert"
+          git pull --rebase -q
+          git push

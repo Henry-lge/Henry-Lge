@@ -66,8 +66,4 @@ focus:     [Java, Minecraft Security, AI Agents, Self-Hosting]
   <img src="stats/code.svg" width="100%" alt="Code-Statistik" />
 </p>
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Henry-lge&bg_color=0d1117&color=c9d1d9&line=8B7CF6&point=ffffff&area=true&area_color=5B3FD9&hide_border=true" width="100%" />
-</p>
-
 {{FOOTER}}

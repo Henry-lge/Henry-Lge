@@ -212,7 +212,7 @@ def code_svg(lines, commits, repos):
                     f'<rect x="{bar_x}" y="{y}" width="{width:.1f}" height="14" rx="3" fill="{COLORS.get(lang, "#" + a)}"/>'
                     f'<text x="{bar_x + bar_w + 12}" y="{y + 11}" font-size="12" fill="#{t}">{fmt(v)}'
                     f'<tspan opacity="0.6"> · {100 * v / total:.1f}%</tspan></text>')
-    return card(w, h, "Code-Statistik · selbst geschriebene Zeilen", "\n".join(body))
+    return card(w, h, "Code-Statistik", "\n".join(body))
 
 
 def main():

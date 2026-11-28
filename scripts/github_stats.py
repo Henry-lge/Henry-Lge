@@ -8,7 +8,7 @@ Braucht ein Token mit Lesezugriff auf private Repos in der Umgebungsvariable GH_
 Gibt bewusst keine Repo-Namen aus: Action-Logs eines öffentlichen Repos sind öffentlich.
 Konfiguration: stats.toml. Keine Abhängigkeiten außer git und Python 3.11+.
 """
-import fnmatch, json, os, re, subprocess, sys, tempfile, tomllib, urllib.request
+import fnmatch, json, os, re, subprocess, sys, tempfile, time, tomllib, urllib.error, urllib.request
 from collections import defaultdict
 from html import escape
 from pathlib import Path
@@ -42,15 +42,34 @@ COLORS = {  # GitHub-Linguist-Farben
 
 
 # ── GitHub-API ──────────────────────────────────────────────────────────────
+def fetch(req, attempts=5):
+    """GET mit Wiederholung bei vorübergehenden Fehlern (5xx, Rate-Limit, Netzwerk)."""
+    for attempt in range(1, attempts + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                m = re.search(r'<([^>]+)>; rel="next"', r.headers.get("Link", ""))
+                return json.load(r), (m[1] if m else None)
+        except urllib.error.HTTPError as e:
+            if e.code == 401:
+                sys.exit("Token ungültig oder abgelaufen (401) – Secret STATS_TOKEN prüfen")
+            retry = e.code >= 500 or e.code == 429 or (e.code == 403 and e.headers.get("X-RateLimit-Remaining") == "0")
+            if not retry or attempt == attempts:
+                sys.exit(f"GitHub-API-Fehler {e.code} – Token braucht den Scope 'repo'" if e.code in (403, 404)
+                         else f"GitHub-API-Fehler {e.code} nach {attempt} Versuchen")
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == attempts:
+                raise
+        wait = 5 * 2 ** (attempt - 1)
+        print(f"GitHub antwortet nicht, neuer Versuch in {wait}s …")
+        time.sleep(wait)
+
+
 def api(path):
     items, url = [], f"https://api.github.com{path}"
     while url:
         req = urllib.request.Request(url, headers={
             "Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json"})
-        with urllib.request.urlopen(req) as r:
-            data = json.load(r)
-            m = re.search(r'<([^>]+)>; rel="next"', r.headers.get("Link", ""))
-            url = m[1] if m else None
+        data, url = fetch(req)
         if not isinstance(data, list):
             return data
         items += data
@@ -111,8 +130,14 @@ def collect(repos, workdir):
     for i, full in enumerate(repos, 1):
         git_dir = os.path.join(workdir, f"r{i}.git")
         url = f"https://x-access-token:{TOKEN}@github.com/{full}.git"
-        ok = subprocess.run(["git", "clone", "-q", "--bare", url, git_dir],
-                            capture_output=True).returncode == 0
+        ok = False
+        for attempt in range(3):  # Klonen bei Serverfehlern wiederholen
+            subprocess.run(["rm", "-rf", git_dir])
+            if subprocess.run(["git", "clone", "-q", "--bare", url, git_dir],
+                              capture_output=True).returncode == 0:
+                ok = True
+                break
+            time.sleep(10 * (attempt + 1))
         if not ok:
             failed.append(i)
             continue

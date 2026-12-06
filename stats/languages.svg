@@ -3,23 +3,23 @@
 <text x="25" y="35" font-size="18" font-weight="600" fill="#8B7CF6">Meistgenutzte Sprachen</text>
 <mask id="m"><rect x="25" y="50" width="300" height="8" rx="4" fill="#fff"/></mask>
 <g mask="url(#m)">
-<rect x="25.00" y="50" width="191.16" height="8" fill="#b07219"/>
-<rect x="215.66" y="50" width="35.41" height="8" fill="#dea584"/>
-<rect x="250.57" y="50" width="22.72" height="8" fill="#3178c6"/>
-<rect x="272.79" y="50" width="16.14" height="8" fill="#178600"/>
-<rect x="288.43" y="50" width="7.32" height="8" fill="#3572A5"/>
-<rect x="295.25" y="50" width="5.98" height="8" fill="#e34c26"/>
-<rect x="300.73" y="50" width="5.37" height="8" fill="#F05138"/>
-<rect x="305.60" y="50" width="5.20" height="8" fill="#f1e05a"/>
-<rect x="310.30" y="50" width="15.20" height="8" fill="#8b949e"/>
+<rect x="25.00" y="50" width="188.73" height="8" fill="#b07219"/>
+<rect x="213.23" y="50" width="37.40" height="8" fill="#dea584"/>
+<rect x="250.14" y="50" width="23.80" height="8" fill="#3178c6"/>
+<rect x="273.44" y="50" width="15.94" height="8" fill="#178600"/>
+<rect x="288.88" y="50" width="7.23" height="8" fill="#3572A5"/>
+<rect x="295.61" y="50" width="5.91" height="8" fill="#e34c26"/>
+<rect x="301.03" y="50" width="5.31" height="8" fill="#F05138"/>
+<rect x="305.83" y="50" width="5.14" height="8" fill="#f1e05a"/>
+<rect x="310.48" y="50" width="15.02" height="8" fill="#8b949e"/>
 </g>
-<circle cx="30" cy="78" r="5" fill="#b07219"/><text x="40" y="82" font-size="11" fill="#c9d1d9">Java 63.55%</text>
-<circle cx="185" cy="78" r="5" fill="#dea584"/><text x="195" y="82" font-size="11" fill="#c9d1d9">Rust 11.64%</text>
-<circle cx="30" cy="100" r="5" fill="#3178c6"/><text x="40" y="104" font-size="11" fill="#c9d1d9">TypeScript 7.41%</text>
-<circle cx="185" cy="100" r="5" fill="#178600"/><text x="195" y="104" font-size="11" fill="#c9d1d9">C# 5.21%</text>
-<circle cx="30" cy="122" r="5" fill="#3572A5"/><text x="40" y="126" font-size="11" fill="#c9d1d9">Python 2.27%</text>
-<circle cx="185" cy="122" r="5" fill="#e34c26"/><text x="195" y="126" font-size="11" fill="#c9d1d9">HTML 1.83%</text>
-<circle cx="30" cy="144" r="5" fill="#F05138"/><text x="40" y="148" font-size="11" fill="#c9d1d9">Swift 1.62%</text>
-<circle cx="185" cy="144" r="5" fill="#f1e05a"/><text x="195" y="148" font-size="11" fill="#c9d1d9">JavaScript 1.57%</text>
-<circle cx="30" cy="166" r="5" fill="#8b949e"/><text x="40" y="170" font-size="11" fill="#c9d1d9">Andere 4.90%</text>
+<circle cx="30" cy="78" r="5" fill="#b07219"/><text x="40" y="82" font-size="11" fill="#c9d1d9">Java 62.74%</text>
+<circle cx="185" cy="78" r="5" fill="#dea584"/><text x="195" y="82" font-size="11" fill="#c9d1d9">Rust 12.30%</text>
+<circle cx="30" cy="100" r="5" fill="#3178c6"/><text x="40" y="104" font-size="11" fill="#c9d1d9">TypeScript 7.77%</text>
+<circle cx="185" cy="100" r="5" fill="#178600"/><text x="195" y="104" font-size="11" fill="#c9d1d9">C# 5.15%</text>
+<circle cx="30" cy="122" r="5" fill="#3572A5"/><text x="40" y="126" font-size="11" fill="#c9d1d9">Python 2.24%</text>
+<circle cx="185" cy="122" r="5" fill="#e34c26"/><text x="195" y="126" font-size="11" fill="#c9d1d9">HTML 1.80%</text>
+<circle cx="30" cy="144" r="5" fill="#F05138"/><text x="40" y="148" font-size="11" fill="#c9d1d9">Swift 1.60%</text>
+<circle cx="185" cy="144" r="5" fill="#f1e05a"/><text x="195" y="148" font-size="11" fill="#c9d1d9">JavaScript 1.55%</text>
+<circle cx="30" cy="166" r="5" fill="#8b949e"/><text x="40" y="170" font-size="11" fill="#c9d1d9">Andere 4.84%</text>
 </svg>

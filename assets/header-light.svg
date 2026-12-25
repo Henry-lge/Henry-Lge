@@ -6,5 +6,5 @@
 <text x="39" y="71" font-size="40" font-weight="700" letter-spacing="-0.8" fill="#1f2328">Henry</text>
 <text x="40" y="101" font-size="19" fill="#59636e">Software developer</text>
 <path d="M40 128.5H800" stroke="#d1d9e0"/>
-<text x="40" y="158" font-size="13" fill="#59636e">Focus</text><text x="40" y="181" font-size="16" font-weight="600" fill="#1f2328">Backend and server security</text><text x="302" y="158" font-size="13" fill="#59636e">Company</text><text x="302" y="181" font-size="16" font-weight="600" fill="#1f2328">Founder of MoonProtect</text><text x="564" y="158" font-size="13" fill="#59636e">Studies</text><text x="564" y="181" font-size="16" font-weight="600" fill="#1f2328">Business informatics</text>
+<text x="40" y="158" font-size="13" fill="#59636e">Focus</text><text x="40" y="181" font-size="16" font-weight="600" fill="#1f2328">Backend and server security</text><text x="302" y="158" font-size="13" fill="#59636e">Main languages</text><text x="302" y="181" font-size="16" font-weight="600" fill="#1f2328">Java, Swift, Rust</text><text x="564" y="158" font-size="13" fill="#59636e">Studies</text><text x="564" y="181" font-size="16" font-weight="600" fill="#1f2328">Business informatics</text>
 </svg>

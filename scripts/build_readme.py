@@ -35,13 +35,11 @@ def header_svg(c):
 
 
 def icon(name, x, y, size, color):
-    """Bettet assets/icons/<name>.svg ein: Lucide-Icons als Linie, Logos als Fläche."""
+    """Bettet das Logo assets/icons/<name>.svg ein."""
     src = (ASSETS / "icons" / f"{name}.svg").read_text(encoding="utf-8")
     inner = re.search(r"<svg.*?>(.*)</svg>", src, re.S)[1]
     inner = re.sub(r"<title>.*?</title>", "", inner, flags=re.S).strip()
-    paint = (f'fill="none" stroke="#{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
-             if 'stroke="currentColor"' in src else f'fill="#{color}"')
-    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24" {paint}>{inner}</svg>'
+    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="#{color}">{inner}</svg>'
 
 
 def card(w, h_, c, body):
@@ -51,11 +49,10 @@ def card(w, h_, c, body):
 
 
 def module_svg(m, c, _theme):
-    return card(TILE, 84, c, (
-        f'<rect x="18" y="18" width="48" height="48" rx="10" fill="#{c["accent"]}" fill-opacity="0.13"/>'
-        + icon(m["icon"], 30, 30, 24, c["accent"])
-        + f'<text x="84" y="39" font-size="17" font-weight="600" fill="#{c["title"]}">{escape(m["name"])}</text>'
-        f'<text x="84" y="61" font-size="14.5" fill="#{c["text"]}">{escape(m["text"])}</text>'))
+    return card(TILE, 72, c, (
+        f'<rect x="20" y="20" width="3" height="32" rx="1.5" fill="#{c["accent"]}"/>'
+        f'<text x="38" y="33" font-size="16.5" font-weight="600" fill="#{c["title"]}">{escape(m["name"])}</text>'
+        f'<text x="38" y="53" font-size="14.5" fill="#{c["text"]}">{escape(m["text"])}</text>'))
 
 
 def stack_svg(s, c, theme):

@@ -1,4 +1,4 @@
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="828" alt="Henry, Software developer. Focus: Backend and server security. Company: Founder of MoonProtect. Studies: Business informatics"></picture></p>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="828" alt="Henry, Software developer. Focus: Backend and server security. Main languages: Java, Swift, Rust. Studies: Business informatics"></picture></p>
 
 [henry-lge.me](https://henry-lge.me) · [moonprotect.com](https://moonprotect.com)
 
@@ -20,10 +20,8 @@ Security software for Minecraft servers
 ## Stack
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-languages-dark.svg"><img src="assets/stack-languages-light.svg" width="412" alt="Languages: Java, Swift, Rust, TypeScript, C#, Python, Kotlin, PowerShell"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-frameworks-dark.svg"><img src="assets/stack-frameworks-light.svg" width="412" alt="Frameworks: Spring, React, Vite, Tailwind, Tauri, .NET, Three.js, Vitest"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-data-dark.svg"><img src="assets/stack-data-light.svg" width="412" alt="Data: PostgreSQL, MariaDB, SQLite, Redis"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-infrastructure-dark.svg"><img src="assets/stack-infrastructure-light.svg" width="412" alt="Infrastructure: Docker, Kubernetes, Linux, Nginx"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-languages-dark.svg"><img src="assets/stack-languages-light.svg" width="412" alt="Languages: Java, Swift, Rust, TypeScript"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-frameworks-and-infrastructure-dark.svg"><img src="assets/stack-frameworks-and-infrastructure-light.svg" width="412" alt="Frameworks and infrastructure: Spring, React, Docker, Kubernetes"></picture>
 </p>
 
 ## Code by language

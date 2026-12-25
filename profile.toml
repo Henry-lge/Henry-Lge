@@ -32,14 +32,97 @@ title  = "f0f6fc"
 text   = "9198a1"
 accent = "818cf8"
 
-[[projects]]
+[project]
 name        = "MoonProtect"
 url         = "https://moonprotect.com"
 description = "Security software for Minecraft servers"
 
+# Eine Kachel je Modul. icon = Datei in assets/icons/ ohne .svg
+[[project.modules]]
+name = "MoonCheat"
+icon = "scan-eye"
+text = "Multi-version anti-cheat"
+
+[[project.modules]]
+name = "MoonCrash"
+icon = "bug-off"
+text = "Crash and exploit protection"
+
+[[project.modules]]
+name = "MoonGuard"
+icon = "shield-check"
+text = "Anti-bot, captcha, chat filter"
+
+[[project.modules]]
+name = "MoonStaff"
+icon = "users"
+text = "Reports, punishments, staff mode"
+
+[[project.modules]]
+name = "MoonPerms"
+icon = "key-round"
+text = "Permissions with tracks, contexts"
+
+[[project.modules]]
+name = "MoonReplay"
+icon = "video"
+text = "Recording with in-game replay"
+
+[[project.modules]]
+name = "MoonCloud"
+icon = "server"
+text = "Hosts, balancer, Docker, K8s"
+
+[[project.modules]]
+name = "Web panel"
+icon = "layout-dashboard"
+text = "Admin panel, Spring and React"
+
+# Eine Karte je Bereich. color gilt für hell, color_dark für dunkel (sonst wie color)
+[[stack]]
+area  = "Languages"
+items = [
+  { name = "Java", icon = "openjdk", color = "e76f00" },
+  { name = "Swift", icon = "swift", color = "f05138" },
+  { name = "Rust", icon = "rust", color = "a72145", color_dark = "f07a5a" },
+  { name = "TypeScript", icon = "typescript", color = "3178c6" },
+  { name = "C#", icon = "csharp", color = "8a3ab9", color_dark = "b07be0" },
+  { name = "Python", icon = "python", color = "3776ab", color_dark = "5a9fd4" },
+  { name = "Kotlin", icon = "kotlin", color = "7f52ff" },
+  { name = "PowerShell", icon = "powershell", color = "3b6fd4", color_dark = "5391fe" },
+]
+
+[[stack]]
+area  = "Frameworks"
+items = [
+  { name = "Spring", icon = "springboot", color = "6db33f" },
+  { name = "React", icon = "react", color = "0891b2", color_dark = "61dafb" },
+  { name = "Vite", icon = "vite", color = "646cff" },
+  { name = "Tailwind", icon = "tailwindcss", color = "0694a2", color_dark = "06b6d4" },
+  { name = "Tauri", icon = "tauri", color = "c98a00", color_dark = "ffc131" },
+  { name = ".NET", icon = "dotnet", color = "512bd4", color_dark = "8f74f0" },
+  { name = "Three.js", icon = "threedotjs", color = "1f2328", color_dark = "f0f6fc" },
+  { name = "Vitest", icon = "vitest", color = "5c8a12", color_dark = "8fbf3f" },
+]
+
+[[stack]]
+area  = "Data"
+items = [
+  { name = "PostgreSQL", icon = "postgresql", color = "4169e1", color_dark = "6f8ff0" },
+  { name = "MariaDB", icon = "mariadb", color = "003545", color_dark = "4fa3b8" },
+  { name = "SQLite", icon = "sqlite", color = "0f5f8c", color_dark = "4ba3d6" },
+  { name = "Redis", icon = "redis", color = "dc382d", color_dark = "ff4438" },
+]
+
+[[stack]]
+area  = "Infrastructure"
+items = [
+  { name = "Docker", icon = "docker", color = "2496ed" },
+  { name = "Kubernetes", icon = "kubernetes", color = "326ce5", color_dark = "5a8bf0" },
+  { name = "Linux", icon = "linux", color = "1f2328", color_dark = "fcc624" },
+  { name = "Nginx", icon = "nginx", color = "009639", color_dark = "1db954" },
+]
+
 [website]
 label = "henry-lge.me"
 url   = "https://henry-lge.me"
-
-[stack]
-items = ["Java", "Swift", "Rust", "TypeScript", "Spring Boot", "React", "Docker", "Kubernetes"]

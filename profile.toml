@@ -1,110 +1,87 @@
+# Inhalte des Profils. Nach einem Push baut die Action README.md und assets/ neu.
+
 [header]
 name     = "Henry"
-subtitle = "Developer · Wirtschaftsinformatik"
-
-typing = [
-  "Wirtschaftsinformatik · Anwendungsentwicklung",
-  "Full-Stack · Java · TypeScript · Docker",
-]
-
-accent   = "8B7CF6"
-gradient = ["0f0c29", "302b63", "5b3fd9"]
+subtitle = "Software developer · Business informatics student"
+intro    = """
+I build server software in Java and native iOS apps in Swift. My main project is \
+[MoonProtect](https://moonprotect.com). I am also doing a cooperative degree in business informatics \
+with a focus on application development."""
 
 [[header.links]]
 label = "henry-lge.me"
 url   = "https://henry-lge.me"
-logo  = "googlechrome"
 
 [[header.links]]
 label = "moonprotect.com"
 url   = "https://moonprotect.com"
-logo  = "minecraft"
+
+# Farben der Kopfgrafik, je einmal für helles und dunkles GitHub-Design
+[theme.light]
+bg     = "f6f8fa"
+border = "d1d9e0"
+title  = "1f2328"
+text   = "59636e"
+accent = "5b3fd9"
+
+[theme.dark]
+bg     = "0d1117"
+border = "3d444d"
+title  = "f0f6fc"
+text   = "9198a1"
+accent = "8b7cf6"
 
 [[projects]]
-emoji       = "🛡️"
 name        = "MoonProtect"
 url         = "https://moonprotect.com"
-description = "Sicherheits-Plugins für Minecraft-Server – Schutz, der einfach funktioniert."
+description = "Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them."
+stack       = ["Java", "Paper / Folia", "Velocity / BungeeCord", "Netty", "Spring Boot", "React", "TypeScript", "MariaDB", "Redis", "Docker", "Kubernetes"]
+items_title = "All eight components"
 
   [[projects.items]]
   name        = "MoonCheat"
-  description = "Multiversion-Anticheat für Movement, Combat, World und Pakete"
+  description = "Multi-version anti-cheat for movement, combat, world and packet checks"
 
   [[projects.items]]
   name        = "MoonCrash"
-  description = "Crash- und Exploit-Schutz gegen Pakete, Frames, Items und Welt-Lag"
+  description = "Protection against crash exploits using packets, frames, items and world lag"
 
   [[projects.items]]
   name        = "MoonGuard"
-  description = "Anti-Bot, Verbindungsschutz, Lockdown/Captcha und Chat-Filter"
+  description = "Anti-bot, connection protection, lockdown with captcha, chat filter"
 
   [[projects.items]]
   name        = "MoonStaff"
-  description = "Reports, Strafen, Vanish, Staff-Modus, 2FA und Freeze"
+  description = "Reports, punishments, vanish, staff mode, 2FA and freeze"
 
   [[projects.items]]
   name        = "MoonPerms"
-  description = "Rechte-System mit Hierarchie, Tracks und Kontexten"
+  description = "Permission system with hierarchy, tracks and contexts"
 
   [[projects.items]]
   name        = "MoonReplay"
-  description = "Dauer-Aufnahme mit Clips bei Alerts und Reports, Betrachter im Spiel"
+  description = "Continuous recording with clips for alerts and reports, viewable in game"
 
   [[projects.items]]
   name        = "MoonCloud"
-  description = "Eigenes Cloud-System mit Controller, Hosts, Balancer und Docker/K8s"
+  description = "Cloud system with controller, hosts, balancer and Docker/Kubernetes support"
 
   [[projects.items]]
-  name        = "Webpanel"
-  description = "Staff- und Admin-Panel mit Spring Boot und React"
-  
-  [[projects.badges]]
-  label = "Java"
-  logo  = "openjdk"
+  name        = "Web panel"
+  description = "Staff and admin panel built with Spring Boot and React"
 
-  [[projects.badges]]
-  label = "Paper / Folia"
-  logo  = "spigotmc"
+[[stack]]
+area  = "Languages"
+items = ["Java", "Swift", "Rust", "TypeScript", "C#", "Python", "Kotlin", "PowerShell"]
 
-  [[projects.badges]]
-  label = "Velocity / BungeeCord"
-  logo  = ""
+[[stack]]
+area  = "Frameworks"
+items = ["Spring Boot", "React", "Vite", "Tailwind CSS", "Tauri", ".NET"]
 
-  [[projects.badges]]
-  label = "Netty"
-  logo  = ""
+[[stack]]
+area  = "Data"
+items = ["PostgreSQL", "MySQL / MariaDB", "SQLite", "Redis"]
 
-  [[projects.badges]]
-  label = "Spring Boot"
-  logo  = "springboot"
-
-  [[projects.badges]]
-  label = "React"
-  logo  = "react"
-
-  [[projects.badges]]
-  label = "TypeScript"
-  logo  = "typescript"
-
-  [[projects.badges]]
-  label = "MariaDB"
-  logo  = "mariadb"
-
-  [[projects.badges]]
-  label = "Redis"
-  logo  = "redis"
-
-  [[projects.badges]]
-  label = "Docker"
-  logo  = "docker"
-
-  [[projects.badges]]
-  label = "Kubernetes"
-  logo  = "kubernetes"
-
-  [[projects.badges]]
-  label = "Gradle"
-  logo  = "gradle"
-
-[github]
-username = "Henry-lge"
+[[stack]]
+area  = "Infrastructure"
+items = ["Docker", "Kubernetes", "Linux", "Nginx", "Caddy", "GitHub Actions"]

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="150" viewBox="0 0 840 150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<rect x="0.5" y="0.5" width="839" height="149" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
+<clipPath id="bar"><rect x="24" y="24" width="792" height="12" rx="6"/></clipPath>
+<g clip-path="url(#bar)">
+<rect x="24.00" y="24" width="337.29" height="12" fill="#b07219"/>
+<rect x="361.29" y="24" width="242.84" height="12" fill="#F05138"/>
+<rect x="604.13" y="24" width="66.13" height="12" fill="#dea584"/>
+<rect x="670.26" y="24" width="42.55" height="12" fill="#3178c6"/>
+<rect x="712.81" y="24" width="27.67" height="12" fill="#178600"/>
+<rect x="740.48" y="24" width="21.09" height="12" fill="#e34c26"/>
+<rect x="761.57" y="24" width="17.62" height="12" fill="#3572A5"/>
+<rect x="779.19" y="24" width="8.75" height="12" fill="#f1e05a"/>
+<rect x="787.94" y="24" width="28.06" height="12" fill="#8b949e"/>
+</g>
+<circle cx="30" cy="65" r="6" fill="#b07219"/><text x="44" y="70" font-size="15" fill="#1f2328">Java<tspan dx="8" fill="#59636e">42.6%</tspan></text>
+<circle cx="302" cy="65" r="6" fill="#F05138"/><text x="316" y="70" font-size="15" fill="#1f2328">Swift<tspan dx="8" fill="#59636e">30.7%</tspan></text>
+<circle cx="574" cy="65" r="6" fill="#dea584"/><text x="588" y="70" font-size="15" fill="#1f2328">Rust<tspan dx="8" fill="#59636e">8.3%</tspan></text>
+<circle cx="30" cy="93" r="6" fill="#3178c6"/><text x="44" y="98" font-size="15" fill="#1f2328">TypeScript<tspan dx="8" fill="#59636e">5.4%</tspan></text>
+<circle cx="302" cy="93" r="6" fill="#178600"/><text x="316" y="98" font-size="15" fill="#1f2328">C#<tspan dx="8" fill="#59636e">3.5%</tspan></text>
+<circle cx="574" cy="93" r="6" fill="#e34c26"/><text x="588" y="98" font-size="15" fill="#1f2328">HTML<tspan dx="8" fill="#59636e">2.7%</tspan></text>
+<circle cx="30" cy="121" r="6" fill="#3572A5"/><text x="44" y="126" font-size="15" fill="#1f2328">Python<tspan dx="8" fill="#59636e">2.2%</tspan></text>
+<circle cx="302" cy="121" r="6" fill="#f1e05a"/><text x="316" y="126" font-size="15" fill="#1f2328">JavaScript<tspan dx="8" fill="#59636e">1.1%</tspan></text>
+<circle cx="574" cy="121" r="6" fill="#8b949e"/><text x="588" y="126" font-size="15" fill="#1f2328">Other<tspan dx="8" fill="#59636e">3.5%</tspan></text>
+</svg>

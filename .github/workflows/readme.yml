@@ -18,8 +18,9 @@ jobs:
       - run: python3 scripts/build_readme.py
       - name: Commit README
         run: |
-          git diff --quiet README.md && exit 0
+          git add README.md assets/
+          git diff --cached --quiet && exit 0
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: README neu gebaut"
+          git commit -m "chore: README neu gebaut"
           git push

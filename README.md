@@ -1,118 +1,54 @@
-<!-- Header -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0f0c29,50:302b63,100:5b3fd9&text=Henry&fontColor=ffffff&fontSize=60&fontAlignY=38&desc=Developer%20%C2%B7%20Wirtschaftsinformatik&descAlignY=58&descSize=16&animation=fadeIn" width="100%" />
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Henry, Software developer · Business informatics student">
+</picture>
 </p>
 
-<p align="center">
-  <a href="https://github.com/Henry-lge">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3000&pause=1000&color=8B7CF6&center=true&vCenter=true&width=680&lines=Wirtschaftsinformatik+%C2%B7+Anwendungsentwicklung;Full-Stack+%C2%B7+Java+%C2%B7+TypeScript+%C2%B7+Docker" alt="Typing SVG" />
-  </a>
+I build server software in Java and native iOS apps in Swift. I am the founder of [MoonProtect](https://moonprotect.com) and am doing a cooperative degree in business informatics with a focus on application development.
+
+[henry-lge.me](https://henry-lge.me) · [moonprotect.com](https://moonprotect.com)
+
+## Projects
+
+### [MoonProtect](https://moonprotect.com) · Founder
+
+Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them.
+
+`Java` `Paper / Folia` `Velocity / BungeeCord` `Netty` `Spring Boot` `React` `TypeScript` `MariaDB` `Redis` `Docker` `Kubernetes`
+
+<details>
+<summary>All eight components</summary>
+
+| Component | What it does |
+| --- | --- |
+| **MoonCheat** | Multi-version anti-cheat for movement, combat, world and packet checks |
+| **MoonCrash** | Protection against crash exploits using packets, frames, items and world lag |
+| **MoonGuard** | Anti-bot, connection protection, lockdown with captcha, chat filter |
+| **MoonStaff** | Reports, punishments, vanish, staff mode, 2FA and freeze |
+| **MoonPerms** | Permission system with hierarchy, tracks and contexts |
+| **MoonReplay** | Continuous recording with clips for alerts and reports, viewable in game |
+| **MoonCloud** | Cloud system with controller, hosts, balancer and Docker/Kubernetes support |
+| **Web panel** | Staff and admin panel built with Spring Boot and React |
+
+</details>
+
+## Stack
+
+| Area | Technologies |
+| --- | --- |
+| **Languages** | Java, Swift, Rust, TypeScript, C#, Python, Kotlin, PowerShell |
+| **Frameworks** | Spring Boot, React, Vite, Tailwind CSS, Tauri, .NET |
+| **Data** | PostgreSQL, MySQL / MariaDB, SQLite, Redis |
+| **Infrastructure** | Docker, Kubernetes, Linux, Nginx, Caddy, GitHub Actions |
+
+## Code by language
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="stats/languages-dark.svg">
+  <img src="stats/languages-light.svg" width="100%" alt="Share of lines per programming language in my commits">
+</picture>
 </p>
 
-<p align="center">
-  <a href="https://henry-lge.me"><img src="https://img.shields.io/badge/henry--lge.me-111111?style=flat-square&logo=googlechrome&logoColor=8B7CF6" /></a>
-  <a href="https://moonprotect.com"><img src="https://img.shields.io/badge/moonprotect.com-111111?style=flat-square&logo=minecraft&logoColor=8B7CF6" /></a>
-  <img src="https://komarev.com/ghpvc/?username=Henry-lge&color=111111&style=flat-square&label=views" />
-</p>
-
-<br>
-
-## `> whoami`
-
-```yaml
-name:      Henry
-role:      Dualer Student · Wirtschaftsinformatik (Anwendungsentwicklung)
-founder:   MoonProtect
-focus:     [Java, Minecraft Security, AI Agents, Self-Hosting]
-```
-
-<br>
-
-## `> projects`
-
-<table>
-  <tr>
-    <td width="100%">
-      <h3>🛡️ <a href="https://moonprotect.com">MoonProtect</a></h3>
-      <p>Sicherheits-Plugins für Minecraft-Server – Schutz, der einfach funktioniert.</p>
-      <p>
-        <b>MoonCheat</b> · Multiversion-Anticheat für Movement, Combat, World und Pakete<br>
-        <b>MoonCrash</b> · Crash- und Exploit-Schutz gegen Pakete, Frames, Items und Welt-Lag<br>
-        <b>MoonGuard</b> · Anti-Bot, Verbindungsschutz, Lockdown/Captcha und Chat-Filter<br>
-        <b>MoonStaff</b> · Reports, Strafen, Vanish, Staff-Modus, 2FA und Freeze<br>
-        <b>MoonPerms</b> · Rechte-System mit Hierarchie, Tracks und Kontexten<br>
-        <b>MoonReplay</b> · Dauer-Aufnahme mit Clips bei Alerts und Reports, Betrachter im Spiel<br>
-        <b>MoonCloud</b> · Eigenes Cloud-System mit Controller, Hosts, Balancer und Docker/K8s<br>
-        <b>Webpanel</b> · Staff- und Admin-Panel mit Spring Boot und React
-      </p>
-      <p>
-        <img src="https://img.shields.io/badge/Java-111111?style=flat-square&logo=openjdk&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-111111?style=flat-square&logo=spigotmc&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/Velocity%20%2F%20BungeeCord-111111?style=flat-square" />
-        <img src="https://img.shields.io/badge/Netty-111111?style=flat-square" />
-        <img src="https://img.shields.io/badge/Spring%20Boot-111111?style=flat-square&logo=springboot&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/React-111111?style=flat-square&logo=react&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/TypeScript-111111?style=flat-square&logo=typescript&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/MariaDB-111111?style=flat-square&logo=mariadb&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/Redis-111111?style=flat-square&logo=redis&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/Docker-111111?style=flat-square&logo=docker&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/Kubernetes-111111?style=flat-square&logo=kubernetes&logoColor=8B7CF6" />
-        <img src="https://img.shields.io/badge/Gradle-111111?style=flat-square&logo=gradle&logoColor=8B7CF6" />
-      </p>
-    </td>
-  </tr>
-</table>
-
-<br>
-
-## `> stack`
-
-**Languages**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=java,kotlin,python,rust,ts,js,swift,cs,c,powershell,bash,html,css&theme=dark" />
-</p>
-
-**Frameworks & Libraries**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=spring,react,vite,tailwind,threejs,tauri,dotnet,vitest&theme=dark" />
-</p>
-
-**Databases & Infrastructure**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=postgres,mysql,sqlite,redis,docker,kubernetes,linux,nginx&theme=dark" />
-</p>
-
-**Tools & Build**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=idea,vscode,git,github,githubactions,gradle,maven,cmake&theme=dark" />
-</p>
-
-**Minecraft & More**
-<p align="left">
-  <img src="https://img.shields.io/badge/Paper%20%2F%20Folia-111111?style=flat-square&logo=minecraft&logoColor=8B7CF6" />
-  <img src="https://img.shields.io/badge/Velocity%20%2F%20BungeeCord-111111?style=flat-square&logo=minecraft&logoColor=8B7CF6" />
-  <img src="https://img.shields.io/badge/Fabric-111111?style=flat-square&logo=minecraft&logoColor=8B7CF6" />
-  <img src="https://img.shields.io/badge/Netty-111111?style=flat-square&logo=openjdk&logoColor=8B7CF6" />
-  <img src="https://img.shields.io/badge/MariaDB-111111?style=flat-square&logo=mariadb&logoColor=8B7CF6" />
-  <img src="https://img.shields.io/badge/Claude%20Agent%20SDK-111111?style=flat-square&logo=anthropic&logoColor=8B7CF6" />
-  <img src="https://img.shields.io/badge/n8n-111111?style=flat-square&logo=n8n&logoColor=8B7CF6" />
-  <img src="https://img.shields.io/badge/Caddy-111111?style=flat-square&logo=caddy&logoColor=8B7CF6" />
-</p>
-
-<br>
-
-## `> stats`
-
-<p align="center">
-  <img height="170" src="https://github-readme-stats-three-ashen-19.vercel.app/api?username=Henry-lge&commits_year=2026&cb=20261123&hide=contribs&cache_seconds=1800&show_icons=true&hide_border=true&bg_color=0d1117&title_color=8B7CF6&icon_color=8B7CF6&text_color=c9d1d9&rank_icon=github" />
-  <img height="170" src="stats/languages.svg" alt="Meistgenutzte Sprachen" />
-</p>
-
-<p align="center">
-  <img src="stats/code.svg" width="100%" alt="Code-Statistik" />
-</p>
-
-<!-- Footer -->
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=100&section=footer&color=0:0f0c29,50:302b63,100:5b3fd9" width="100%" />
-</p>
+<p><sub>Share of lines added in my own commits, across public and private repositories. Dependencies and build files are excluded. Updated daily.</sub></p>

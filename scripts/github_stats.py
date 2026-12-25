@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Erzeugt stats/languages.svg und stats/code.svg – inklusive privater Repos.
+"""Erzeugt stats/languages-light.svg und stats/languages-dark.svg – inklusive privater Repos.
 
-  languages.svg  Meistgenutzte Sprachen (Anteil an deinen geschriebenen Zeilen)
-  code.svg       Selbst geschriebene Zeilen je Sprache (aus git log --numstat deiner Commits)
+Gezeigt wird der Anteil der Sprachen an deinen geschriebenen Zeilen (aus git log --numstat
+deiner Commits), je einmal für das helle und das dunkle GitHub-Design.
 
 Braucht ein Token mit Lesezugriff auf private Repos in der Umgebungsvariable GH_TOKEN.
 Gibt bewusst keine Repo-Namen aus: Action-Logs eines öffentlichen Repos sind öffentlich.
@@ -171,73 +171,45 @@ def collect(repos, workdir):
 
 # ── SVG ─────────────────────────────────────────────────────────────────────
 C = CFG["cards"]
-FONT = "'Segoe UI', Ubuntu, 'Helvetica Neue', Sans-Serif"
-
-
-def fmt(n):
-    return f"{n:,}".replace(",", ".")
-
-
-def card(w, h, title, body):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
-<rect width="{w}" height="{h}" rx="6" fill="#{C["bg"]}"/>
-<text x="25" y="35" font-size="18" font-weight="600" fill="#{C["accent"]}">{escape(title)}</text>
-{body}
-</svg>
-'''
+FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 
 
 def top(data, n):
     items = sorted(data.items(), key=lambda x: -x[1])
     head, rest = items[:n], sum(v for _, v in items[n:])
     if rest:
-        head.append(("Andere", rest))
+        head.append(("Other", rest))
     return head
 
 
-def languages_svg(lines):
+def languages_svg(lines, theme):
+    """Gestapelter Balken über die volle Breite, darunter die Legende in drei Spalten."""
     items = top(lines, C["top_languages"])
     total = sum(v for _, v in items) or 1
-    w, bar_w = 350, 300
-    rows = (len(items) + 1) // 2
-    h = 85 + rows * 22
-    body = [f'<mask id="m"><rect x="25" y="50" width="{bar_w}" height="8" rx="4" fill="#fff"/></mask>', '<g mask="url(#m)">']
-    x = 25.0
+    w, pad, cols = 840, 24, 3
+    bar_w = w - 2 * pad
+    h = 66 + -(-len(items) // cols) * 28
+    body, x = [], float(pad)
     for lang, v in items:
         part = bar_w * v / total
-        body.append(f'<rect x="{x:.2f}" y="50" width="{part + 0.5:.2f}" height="8" fill="{COLORS.get(lang, "#8b949e")}"/>')
+        body.append(f'<rect x="{x:.2f}" y="24" width="{part:.2f}" height="12" fill="{COLORS.get(lang, "#8b949e")}"/>')
         x += part
-    body.append("</g>")
+    legend = []
     for i, (lang, v) in enumerate(items):
-        cx, cy = 25 + (i % 2) * 155, 82 + (i // 2) * 22
-        body.append(f'<circle cx="{cx + 5}" cy="{cy - 4}" r="5" fill="{COLORS.get(lang, "#8b949e")}"/>'
-                    f'<text x="{cx + 15}" y="{cy}" font-size="11" fill="#{C["text"]}">{escape(lang)} {100 * v / total:.2f}%</text>')
-    return card(w, h, "Meistgenutzte Sprachen", "\n".join(body))
-
-
-def code_svg(lines, commits, repos):
-    items = top(lines, C["code_languages"])
-    total = sum(lines.values())
-    biggest = max((v for _, v in items), default=1)
-    w = 800
-    h = 135 + len(items) * 26
-    a, t = C["accent"], C["text"]
-    body = []
-    for i, (label, value) in enumerate([("Zeilen geschrieben", fmt(total)), ("Commits", fmt(commits)),
-                                         ("Repositories", fmt(repos)), ("Sprachen", str(len(lines)))]):
-        x = 25 + i * 190
-        body.append(f'<text x="{x}" y="75" font-size="24" font-weight="700" fill="#{a}">{value}</text>'
-                    f'<text x="{x}" y="95" font-size="12" fill="#{t}" opacity="0.7">{label}</text>')
-    bar_x, bar_w = 140, 520
-    for i, (lang, v) in enumerate(items):
-        y = 130 + i * 26
-        width = max(2, bar_w * v / biggest)
-        body.append(f'<text x="25" y="{y + 11}" font-size="12" fill="#{t}">{escape(lang)}</text>'
-                    f'<rect x="{bar_x}" y="{y}" width="{bar_w}" height="14" rx="3" fill="#{t}" opacity="0.08"/>'
-                    f'<rect x="{bar_x}" y="{y}" width="{width:.1f}" height="14" rx="3" fill="{COLORS.get(lang, "#" + a)}"/>'
-                    f'<text x="{bar_x + bar_w + 12}" y="{y + 11}" font-size="12" fill="#{t}">{fmt(v)}'
-                    f'<tspan opacity="0.6"> · {100 * v / total:.1f}%</tspan></text>')
-    return card(w, h, "Code-Statistik", "\n".join(body))
+        cx, cy = pad + (i % cols) * 272, 70 + (i // cols) * 28
+        legend.append(f'<circle cx="{cx + 6}" cy="{cy - 5}" r="6" fill="{COLORS.get(lang, "#8b949e")}"/>'
+                      f'<text x="{cx + 20}" y="{cy}" font-size="15" fill="#{theme["title"]}">{escape(lang)}'
+                      f'<tspan dx="8" fill="#{theme["text"]}">{100 * v / total:.1f}%</tspan></text>')
+    nl = "\n"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
+<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="#{theme["bg"]}" stroke="#{theme["border"]}"/>
+<clipPath id="bar"><rect x="{pad}" y="24" width="{bar_w}" height="12" rx="6"/></clipPath>
+<g clip-path="url(#bar)">
+{nl.join(body)}
+</g>
+{nl.join(legend)}
+</svg>
+'''
 
 
 def main():
@@ -246,8 +218,8 @@ def main():
         used, lines, commits, skipped = collect(repos, tmp)
     out = ROOT / "stats"
     out.mkdir(exist_ok=True)
-    (out / "languages.svg").write_text(languages_svg(lines), encoding="utf-8")
-    (out / "code.svg").write_text(code_svg(lines, commits, len(used)), encoding="utf-8")
+    for name in ("light", "dark"):
+        (out / f"languages-{name}.svg").write_text(languages_svg(lines, C[name]), encoding="utf-8")
     print(f"{len(used)} Repos, {commits} Commits, {sum(lines.values())} Zeilen, {skipped} Großcommits übersprungen")
 
 

@@ -1,9 +1,9 @@
 <!-- Diese Datei bearbeiten, nicht README.md. Texte und Projekte stehen in profile.toml. -->
 {{HEADER}}
-## Projects
+## Work
 
 {{PROJECTS}}
-## Stack
+## Technologies
 
 {{STACK}}
 ## Code by language

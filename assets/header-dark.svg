@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="180" viewBox="0 0 840 180" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-<title>Henry, Software developer · Business informatics student</title>
-<defs>
-<clipPath id="card"><rect width="840" height="180" rx="8"/></clipPath>
-<mask id="moon"><circle cx="690" cy="90" r="38" fill="#fff"/><circle cx="707" cy="79" r="33" fill="#000"/></mask>
-</defs>
-<rect x="0.5" y="0.5" width="839" height="179" rx="8" fill="#0d1117" stroke="#3d444d"/>
-<g clip-path="url(#card)"><circle cx="690" cy="90" r="66" fill="none" stroke="#8b7cf6" stroke-opacity="0.45"/><circle cx="690" cy="90" r="96" fill="none" stroke="#8b7cf6" stroke-opacity="0.28"/><circle cx="690" cy="90" r="128" fill="none" stroke="#8b7cf6" stroke-opacity="0.16"/><circle cx="690" cy="90" r="162" fill="none" stroke="#8b7cf6" stroke-opacity="0.09"/><circle cx="690" cy="90" r="38" fill="#8b7cf6" mask="url(#moon)"/></g>
-<text x="40" y="92" font-size="52" font-weight="700" letter-spacing="-1" fill="#f0f6fc">Henry</text>
-<text x="42" y="127" font-size="20" fill="#9198a1">Software developer · Business informatics student</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="212" viewBox="0 0 840 212" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title>Henry, Software developer</title>
+<clipPath id="card"><rect width="840" height="212" rx="8"/></clipPath>
+<rect x="0.5" y="0.5" width="839" height="211" rx="8" fill="#0d1117" stroke="#3d444d"/>
+<rect width="840" height="4" fill="#818cf8" clip-path="url(#card)"/>
+<text x="39" y="71" font-size="40" font-weight="700" letter-spacing="-0.8" fill="#f0f6fc">Henry</text>
+<text x="40" y="101" font-size="19" fill="#9198a1">Software developer</text>
+<path d="M40 128.5H800" stroke="#3d444d"/>
+<text x="40" y="158" font-size="13" fill="#9198a1">Focus</text><text x="40" y="181" font-size="16" font-weight="600" fill="#f0f6fc">Backend and server security</text><text x="302" y="158" font-size="13" fill="#9198a1">Company</text><text x="302" y="181" font-size="16" font-weight="600" fill="#f0f6fc">Founder of MoonProtect</text><text x="564" y="158" font-size="13" fill="#9198a1">Studies</text><text x="564" y="181" font-size="16" font-weight="600" fill="#f0f6fc">Business informatics</text>
 </svg>

@@ -33,15 +33,17 @@ max_lines_per_file_change = 3000
 max_lines_per_commit = 15000
 
 [cards]
-top_languages = 8     # Sprachen auf der Karte, der Rest wird zu "Other"
+top_languages = 5     # Sprachen auf der Karte, der Rest wird zu "Other"
 
 [cards.light]
+accent = "4f46e5"
 bg     = "f6f8fa"
 border = "d1d9e0"
 title  = "1f2328"
 text   = "59636e"
 
 [cards.dark]
+accent = "818cf8"
 bg     = "0d1117"
 border = "3d444d"
 title  = "f0f6fc"

@@ -14,26 +14,27 @@ h = cfg["header"]
 
 
 def header_svg(c):
-    rings = "".join(
-        f'<circle cx="690" cy="90" r="{r}" fill="none" stroke="#{c["accent"]}" stroke-opacity="{o}"/>'
-        for r, o in ((66, 0.45), (96, 0.28), (128, 0.16), (162, 0.09)))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="180" viewBox="0 0 840 180" role="img" font-family="{FONT}">
+    facts = "".join(
+        f'<text x="{40 + i * 262}" y="158" font-size="13" fill="#{c["text"]}">{escape(f["label"])}</text>'
+        f'<text x="{40 + i * 262}" y="181" font-size="16" font-weight="600" fill="#{c["title"]}">{escape(f["value"])}</text>'
+        for i, f in enumerate(h.get("facts", [])))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="212" viewBox="0 0 840 212" role="img" font-family="{FONT}">
 <title>{escape(h["name"])}, {escape(h["subtitle"])}</title>
-<defs>
-<clipPath id="card"><rect width="840" height="180" rx="8"/></clipPath>
-<mask id="moon"><circle cx="690" cy="90" r="38" fill="#fff"/><circle cx="707" cy="79" r="33" fill="#000"/></mask>
-</defs>
-<rect x="0.5" y="0.5" width="839" height="179" rx="8" fill="#{c["bg"]}" stroke="#{c["border"]}"/>
-<g clip-path="url(#card)">{rings}<circle cx="690" cy="90" r="38" fill="#{c["accent"]}" mask="url(#moon)"/></g>
-<text x="40" y="92" font-size="52" font-weight="700" letter-spacing="-1" fill="#{c["title"]}">{escape(h["name"])}</text>
-<text x="42" y="127" font-size="20" fill="#{c["text"]}">{escape(h["subtitle"])}</text>
+<clipPath id="card"><rect width="840" height="212" rx="8"/></clipPath>
+<rect x="0.5" y="0.5" width="839" height="211" rx="8" fill="#{c["bg"]}" stroke="#{c["border"]}"/>
+<rect width="840" height="4" fill="#{c["accent"]}" clip-path="url(#card)"/>
+<text x="39" y="71" font-size="40" font-weight="700" letter-spacing="-0.8" fill="#{c["title"]}">{escape(h["name"])}</text>
+<text x="40" y="101" font-size="19" fill="#{c["text"]}">{escape(h["subtitle"])}</text>
+<path d="M40 128.5H800" stroke="#{c["border"]}"/>
+{facts}
 </svg>
 '''
 
 
 def header():
     links = " · ".join(f'[{l["label"]}]({l["url"]})' for l in h.get("links", []))
-    alt = escape(f'{h["name"]}, {h["subtitle"]}', quote=True)
+    facts = "".join(f'. {f["label"]}: {f["value"]}' for f in h.get("facts", []))
+    alt = escape(f'{h["name"]}, {h["subtitle"]}{facts}', quote=True)
     return f'''<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
@@ -47,22 +48,29 @@ def header():
 '''
 
 
+def table(rows):
+    body = "\n".join("  <tr>\n" + "\n".join(f"    {cell}" for cell in row) + "\n  </tr>" for row in rows)
+    return f"<table>\n{body}\n</table>\n"
+
+
 def project(p):
     title = f'[{p["name"]}]({p["url"]})' if p.get("url") else p["name"]
-    role = f' · {p["role"]}' if p.get("role") else ""
-    parts = [f"### {title}{role}", p["description"]]
+    parts = [f"### {title}", p["description"]]
+    if p.get("items"):  # zwei Spalten
+        cells = [f'<td width="420" valign="top"><b>{escape(i["name"])}</b><br>{escape(i["description"])}</td>'
+                 for i in p["items"]]
+        parts.append(table([cells[i:i + 2] for i in range(0, len(cells), 2)]).rstrip())
     if p.get("stack"):
-        parts.append(" ".join(f"`{s}`" for s in p["stack"]))
-    if p.get("items"):
-        rows = "\n".join(f'| **{i["name"]}** | {i["description"]} |' for i in p["items"])
-        parts.append(f'<details>\n<summary>{p.get("items_title", "Details")}</summary>\n\n'
-                     f"| Component | What it does |\n| --- | --- |\n{rows}\n\n</details>")
+        parts.append(f'<sub><b>Built with</b> {", ".join(p["stack"])}</sub>')
     return "\n\n".join(parts) + "\n"
 
 
 projects = "\n".join(project(p) for p in cfg.get("projects", []))
-stack = "| Area | Technologies |\n| --- | --- |\n" + "\n".join(
-    f'| **{s["area"]}** | {", ".join(s["items"])} |' for s in cfg.get("stack", [])) + "\n"
+areas = cfg.get("stack", [])
+stack = table([
+    [f'<th width="{840 // len(areas)}" align="left">{escape(s["area"])}</th>' for s in areas],
+    [f'<td valign="top">{"<br>".join(escape(i) for i in s["items"])}</td>' for s in areas],
+]) if areas else ""
 
 assets = ROOT / "assets"
 assets.mkdir(exist_ok=True)

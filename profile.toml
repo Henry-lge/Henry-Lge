@@ -2,11 +2,24 @@
 
 [header]
 name     = "Henry"
-subtitle = "Software developer · Business informatics student"
+subtitle = "Software developer"
 intro    = """
 I build server software in Java and native iOS apps in Swift. I am the founder of \
 [MoonProtect](https://moonprotect.com) and am doing a cooperative degree in business informatics \
 with a focus on application development."""
+
+# Spalten unter dem Namen in der Kopfgrafik
+[[header.facts]]
+label = "Focus"
+value = "Backend and server security"
+
+[[header.facts]]
+label = "Company"
+value = "Founder of MoonProtect"
+
+[[header.facts]]
+label = "Studies"
+value = "Business informatics"
 
 [[header.links]]
 label = "henry-lge.me"
@@ -22,22 +35,20 @@ bg     = "f6f8fa"
 border = "d1d9e0"
 title  = "1f2328"
 text   = "59636e"
-accent = "5b3fd9"
+accent = "4f46e5"
 
 [theme.dark]
 bg     = "0d1117"
 border = "3d444d"
 title  = "f0f6fc"
 text   = "9198a1"
-accent = "8b7cf6"
+accent = "818cf8"
 
 [[projects]]
 name        = "MoonProtect"
 url         = "https://moonprotect.com"
-role        = "Founder"
 description = "Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them."
 stack       = ["Java", "Paper / Folia", "Velocity / BungeeCord", "Netty", "Spring Boot", "React", "TypeScript", "MariaDB", "Redis", "Docker", "Kubernetes"]
-items_title = "All eight components"
 
   [[projects.items]]
   name        = "MoonCheat"

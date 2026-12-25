@@ -3,10 +3,6 @@
 [header]
 name     = "Henry"
 subtitle = "Software developer"
-intro    = """
-I build server software in Java and native iOS apps in Swift. I am the founder of \
-[MoonProtect](https://moonprotect.com) and am doing a cooperative degree in business informatics \
-with a focus on application development."""
 
 # Spalten unter dem Namen in der Kopfgrafik
 [[header.facts]]
@@ -20,14 +16,6 @@ value = "Founder of MoonProtect"
 [[header.facts]]
 label = "Studies"
 value = "Business informatics"
-
-[[header.links]]
-label = "henry-lge.me"
-url   = "https://henry-lge.me"
-
-[[header.links]]
-label = "moonprotect.com"
-url   = "https://moonprotect.com"
 
 # Farben der Kopfgrafik, je einmal für helles und dunkles GitHub-Design
 [theme.light]
@@ -47,53 +35,11 @@ accent = "818cf8"
 [[projects]]
 name        = "MoonProtect"
 url         = "https://moonprotect.com"
-description = "Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them."
-stack       = ["Java", "Paper / Folia", "Velocity / BungeeCord", "Netty", "Spring Boot", "React", "TypeScript", "MariaDB", "Redis", "Docker", "Kubernetes"]
+description = "Security software for Minecraft servers"
 
-  [[projects.items]]
-  name        = "MoonCheat"
-  description = "Multi-version anti-cheat for movement, combat, world and packet checks"
+[website]
+label = "henry-lge.me"
+url   = "https://henry-lge.me"
 
-  [[projects.items]]
-  name        = "MoonCrash"
-  description = "Protection against crash exploits using packets, frames, items and world lag"
-
-  [[projects.items]]
-  name        = "MoonGuard"
-  description = "Anti-bot, connection protection, lockdown with captcha, chat filter"
-
-  [[projects.items]]
-  name        = "MoonStaff"
-  description = "Reports, punishments, vanish, staff mode, 2FA and freeze"
-
-  [[projects.items]]
-  name        = "MoonPerms"
-  description = "Permission system with hierarchy, tracks and contexts"
-
-  [[projects.items]]
-  name        = "MoonReplay"
-  description = "Continuous recording with clips for alerts and reports, viewable in game"
-
-  [[projects.items]]
-  name        = "MoonCloud"
-  description = "Cloud system with controller, hosts, balancer and Docker/Kubernetes support"
-
-  [[projects.items]]
-  name        = "Web panel"
-  description = "Staff and admin panel built with Spring Boot and React"
-
-[[stack]]
-area  = "Languages"
-items = ["Java", "Swift", "Rust", "TypeScript", "C#", "Python", "Kotlin", "PowerShell"]
-
-[[stack]]
-area  = "Frameworks"
-items = ["Spring Boot", "React", "Vite", "Tailwind CSS", "Tauri", ".NET"]
-
-[[stack]]
-area  = "Data"
-items = ["PostgreSQL", "MySQL / MariaDB", "SQLite", "Redis"]
-
-[[stack]]
-area  = "Infrastructure"
-items = ["Docker", "Kubernetes", "Linux", "Nginx", "Caddy", "GitHub Actions"]
+[stack]
+items = ["Java", "Swift", "Rust", "TypeScript", "Spring Boot", "React", "Docker", "Kubernetes"]

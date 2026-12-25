@@ -1,34 +1,54 @@
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="828" alt="Henry, Software developer. Focus: Backend and server security. Main languages: Java, Swift, Rust. Studies: Business informatics"></picture></p>
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Henry, Software developer · Business informatics student">
+</picture>
+</p>
+
+I build server software in Java and native iOS apps in Swift. My main project is [MoonProtect](https://moonprotect.com). I am also doing a cooperative degree in business informatics with a focus on application development.
 
 [henry-lge.me](https://henry-lge.me) · [moonprotect.com](https://moonprotect.com)
 
-## MoonProtect
+## Projects
 
-Security software for Minecraft servers
+### [MoonProtect](https://moonprotect.com)
 
-<p>
-<a href="https://moonprotect.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/module-mooncheat-dark.svg"><img src="assets/module-mooncheat-light.svg" width="412" alt="MoonCheat: Multi-version anti-cheat"></picture></a>
-<a href="https://moonprotect.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/module-mooncrash-dark.svg"><img src="assets/module-mooncrash-light.svg" width="412" alt="MoonCrash: Crash and exploit protection"></picture></a>
-<a href="https://moonprotect.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/module-moonguard-dark.svg"><img src="assets/module-moonguard-light.svg" width="412" alt="MoonGuard: Anti-bot, captcha, chat filter"></picture></a>
-<a href="https://moonprotect.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/module-moonstaff-dark.svg"><img src="assets/module-moonstaff-light.svg" width="412" alt="MoonStaff: Reports, punishments, staff mode"></picture></a>
-<a href="https://moonprotect.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/module-moonperms-dark.svg"><img src="assets/module-moonperms-light.svg" width="412" alt="MoonPerms: Permissions with tracks, contexts"></picture></a>
-<a href="https://moonprotect.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/module-moonreplay-dark.svg"><img src="assets/module-moonreplay-light.svg" width="412" alt="MoonReplay: Recording with in-game replay"></picture></a>
-<a href="https://moonprotect.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/module-mooncloud-dark.svg"><img src="assets/module-mooncloud-light.svg" width="412" alt="MoonCloud: Hosts, balancer, Docker, K8s"></picture></a>
-<a href="https://moonprotect.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/module-web-panel-dark.svg"><img src="assets/module-web-panel-light.svg" width="412" alt="Web panel: Admin panel, Spring and React"></picture></a>
-</p>
+Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them.
+
+`Java` `Paper / Folia` `Velocity / BungeeCord` `Netty` `Spring Boot` `React` `TypeScript` `MariaDB` `Redis` `Docker` `Kubernetes`
+
+<details>
+<summary>All eight components</summary>
+
+| Component | What it does |
+| --- | --- |
+| **MoonCheat** | Multi-version anti-cheat for movement, combat, world and packet checks |
+| **MoonCrash** | Protection against crash exploits using packets, frames, items and world lag |
+| **MoonGuard** | Anti-bot, connection protection, lockdown with captcha, chat filter |
+| **MoonStaff** | Reports, punishments, vanish, staff mode, 2FA and freeze |
+| **MoonPerms** | Permission system with hierarchy, tracks and contexts |
+| **MoonReplay** | Continuous recording with clips for alerts and reports, viewable in game |
+| **MoonCloud** | Cloud system with controller, hosts, balancer and Docker/Kubernetes support |
+| **Web panel** | Staff and admin panel built with Spring Boot and React |
+
+</details>
 
 ## Stack
 
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-languages-dark.svg"><img src="assets/stack-languages-light.svg" width="412" alt="Languages: Java, Swift, Rust, TypeScript"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-frameworks-and-infrastructure-dark.svg"><img src="assets/stack-frameworks-and-infrastructure-light.svg" width="412" alt="Frameworks and infrastructure: Spring, React, Docker, Kubernetes"></picture>
-</p>
+| Area | Technologies |
+| --- | --- |
+| **Languages** | Java, Swift, Rust, TypeScript, C#, Python, Kotlin, PowerShell |
+| **Frameworks** | Spring Boot, React, Vite, Tailwind CSS, Tauri, .NET |
+| **Data** | PostgreSQL, MySQL / MariaDB, SQLite, Redis |
+| **Infrastructure** | Docker, Kubernetes, Linux, Nginx, Caddy, GitHub Actions |
 
 ## Code by language
 
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="stats/languages-dark.svg">
-  <img src="stats/languages-light.svg" width="828" alt="Share of lines per programming language in my commits">
+  <img src="stats/languages-light.svg" width="100%" alt="Share of lines per programming language in my commits">
 </picture>
 </p>
+
+<p><sub>Share of lines added in my own commits, across public and private repositories. Dependencies and build files are excluded. Updated daily.</sub></p>

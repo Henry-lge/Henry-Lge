@@ -1,112 +1,77 @@
 #!/usr/bin/env python3
-"""Baut README.md und die Grafiken in assets/ aus README.template.md + profile.toml.
+"""Baut README.md und assets/header-*.svg aus README.template.md + profile.toml.
 
 Keine Abhängigkeiten, Python 3.11+.
 """
-import re
 import tomllib
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-ASSETS = ROOT / "assets"
-TILE = 412  # zwei Kacheln nebeneinander, auf dem Handy untereinander
 cfg = tomllib.loads((ROOT / "profile.toml").read_text(encoding="utf-8"))
 h = cfg["header"]
 
 
 def header_svg(c):
-    facts = "".join(
-        f'<text x="{40 + i * 262}" y="158" font-size="13" fill="#{c["text"]}">{escape(f["label"])}</text>'
-        f'<text x="{40 + i * 262}" y="181" font-size="16" font-weight="600" fill="#{c["title"]}">{escape(f["value"])}</text>'
-        for i, f in enumerate(h.get("facts", [])))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="212" viewBox="0 0 840 212" role="img" font-family="{FONT}">
+    rings = "".join(
+        f'<circle cx="690" cy="90" r="{r}" fill="none" stroke="#{c["accent"]}" stroke-opacity="{o}"/>'
+        for r, o in ((66, 0.45), (96, 0.28), (128, 0.16), (162, 0.09)))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="180" viewBox="0 0 840 180" role="img" font-family="{FONT}">
 <title>{escape(h["name"])}, {escape(h["subtitle"])}</title>
-<clipPath id="card"><rect width="840" height="212" rx="8"/></clipPath>
-<rect x="0.5" y="0.5" width="839" height="211" rx="8" fill="#{c["bg"]}" stroke="#{c["border"]}"/>
-<rect width="840" height="4" fill="#{c["accent"]}" clip-path="url(#card)"/>
-<text x="39" y="71" font-size="40" font-weight="700" letter-spacing="-0.8" fill="#{c["title"]}">{escape(h["name"])}</text>
-<text x="40" y="101" font-size="19" fill="#{c["text"]}">{escape(h["subtitle"])}</text>
-<path d="M40 128.5H800" stroke="#{c["border"]}"/>
-{facts}
+<defs>
+<clipPath id="card"><rect width="840" height="180" rx="8"/></clipPath>
+<mask id="moon"><circle cx="690" cy="90" r="38" fill="#fff"/><circle cx="707" cy="79" r="33" fill="#000"/></mask>
+</defs>
+<rect x="0.5" y="0.5" width="839" height="179" rx="8" fill="#{c["bg"]}" stroke="#{c["border"]}"/>
+<g clip-path="url(#card)">{rings}<circle cx="690" cy="90" r="38" fill="#{c["accent"]}" mask="url(#moon)"/></g>
+<text x="40" y="92" font-size="52" font-weight="700" letter-spacing="-1" fill="#{c["title"]}">{escape(h["name"])}</text>
+<text x="42" y="127" font-size="20" fill="#{c["text"]}">{escape(h["subtitle"])}</text>
 </svg>
 '''
 
 
-def icon(name, x, y, size, color):
-    """Bettet das Logo assets/icons/<name>.svg ein."""
-    src = (ASSETS / "icons" / f"{name}.svg").read_text(encoding="utf-8")
-    inner = re.search(r"<svg.*?>(.*)</svg>", src, re.S)[1]
-    inner = re.sub(r"<title>.*?</title>", "", inner, flags=re.S).strip()
-    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 24 24" fill="#{color}">{inner}</svg>'
+def header():
+    links = " · ".join(f'[{l["label"]}]({l["url"]})' for l in h.get("links", []))
+    alt = escape(f'{h["name"]}, {h["subtitle"]}', quote=True)
+    return f'''<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="{alt}">
+</picture>
+</p>
+
+{h["intro"].strip()}
+
+{links}
+'''
 
 
-def card(w, h_, c, body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h_}" viewBox="0 0 {w} {h_}" font-family="{FONT}">\n'
-            f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h_ - 1}" rx="8" fill="#{c["bg"]}" stroke="#{c["border"]}"/>\n'
-            f"{body}\n</svg>\n")
+def project(p):
+    title = f'[{p["name"]}]({p["url"]})' if p.get("url") else p["name"]
+    role = f' · {p["role"]}' if p.get("role") else ""
+    parts = [f"### {title}{role}", p["description"]]
+    if p.get("stack"):
+        parts.append(" ".join(f"`{s}`" for s in p["stack"]))
+    if p.get("items"):
+        rows = "\n".join(f'| **{i["name"]}** | {i["description"]} |' for i in p["items"])
+        parts.append(f'<details>\n<summary>{p.get("items_title", "Details")}</summary>\n\n'
+                     f"| Component | What it does |\n| --- | --- |\n{rows}\n\n</details>")
+    return "\n\n".join(parts) + "\n"
 
 
-def module_svg(m, c, _theme):
-    return card(TILE, 72, c, (
-        f'<rect x="20" y="20" width="3" height="32" rx="1.5" fill="#{c["accent"]}"/>'
-        f'<text x="38" y="33" font-size="16.5" font-weight="600" fill="#{c["title"]}">{escape(m["name"])}</text>'
-        f'<text x="38" y="53" font-size="14.5" fill="#{c["text"]}">{escape(m["text"])}</text>'))
+projects = "\n".join(project(p) for p in cfg.get("projects", []))
+stack = "| Area | Technologies |\n| --- | --- |\n" + "\n".join(
+    f'| **{s["area"]}** | {", ".join(s["items"])} |' for s in cfg.get("stack", [])) + "\n"
 
-
-def stack_svg(s, c, theme):
-    cols, col_w = 4, (TILE - 24) / 4
-    body = [f'<text x="20" y="33" font-size="15" font-weight="600" fill="#{c["title"]}">{escape(s["area"])}</text>']
-    for i, t in enumerate(s["items"]):
-        cx, y = 12 + col_w * (i % cols + 0.5), 54 + (i // cols) * 80
-        color = t.get("color_dark", t["color"]) if theme == "dark" else t["color"]
-        body.append(icon(t["icon"], round(cx - 16, 1), y, 32, color)
-                    + f'<text x="{cx:.1f}" y="{y + 52}" font-size="13.5" text-anchor="middle" fill="#{c["text"]}">{escape(t["name"])}</text>')
-    rows = -(-len(s["items"]) // cols)
-    return card(TILE, 46 + rows * 80, c, "\n".join(body))
-
-
-def picture(name, alt, width):
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
-            f'<img src="assets/{name}-light.svg" width="{width}" alt="{escape(alt, quote=True)}"></picture>')
-
-
-def slug(text):
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-
-
-themes = cfg["theme"].items()
-
-
-def write(name, render, *args):
-    for theme, colors in themes:
-        (ASSETS / f"{name}-{theme}.svg").write_text(render(*args, colors, theme), encoding="utf-8")
-
-
-write("header", lambda c, _: header_svg(c))
-facts = "".join(f'. {f["label"]}: {f["value"]}' for f in h.get("facts", []))
-site, p = cfg["website"], cfg["project"]
-header = (f'<p>{picture("header", h["name"] + ", " + h["subtitle"] + facts, 828)}</p>\n\n'
-          f'[{site["label"]}]({site["url"]}) · [{p["url"].split("//")[1]}]({p["url"]})\n')
-
-tiles = []
-for m in p["modules"]:
-    name = f'module-{slug(m["name"])}'
-    write(name, module_svg, m)
-    tiles.append(f'<a href="{p["url"]}">{picture(name, m["name"] + ": " + m["text"], TILE)}</a>')
-project = f'## {p["name"]}\n\n{p["description"]}\n\n<p>\n' + "\n".join(tiles) + "\n</p>\n"
-
-cards = []
-for s in cfg["stack"]:
-    name = f'stack-{slug(s["area"])}'
-    write(name, stack_svg, s)
-    cards.append(picture(name, s["area"] + ": " + ", ".join(t["name"] for t in s["items"]), TILE))
-stack = "<p>\n" + "\n".join(cards) + "\n</p>\n"
+assets = ROOT / "assets"
+assets.mkdir(exist_ok=True)
+for theme, colors in cfg["theme"].items():
+    (assets / f"header-{theme}.svg").write_text(header_svg(colors), encoding="utf-8")
 
 tpl = (ROOT / "README.template.md").read_text(encoding="utf-8")
 tpl = tpl.split("\n", 1)[1] if tpl.startswith("<!-- Diese Datei") else tpl
-for key, value in (("HEADER", header), ("PROJECT", project), ("STACK", stack)):
+for key, value in (("HEADER", header()), ("PROJECTS", projects), ("STACK", stack)):
     tpl = tpl.replace("{{" + key + "}}\n", value + "\n")
 (ROOT / "README.md").write_text(tpl, encoding="utf-8")
 print("README.md aktualisiert")

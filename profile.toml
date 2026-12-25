@@ -2,20 +2,19 @@
 
 [header]
 name     = "Henry"
-subtitle = "Software developer"
+subtitle = "Software developer · Business informatics student"
+intro    = """
+I build server software in Java and native iOS apps in Swift. My main project is \
+[MoonProtect](https://moonprotect.com). I am also doing a cooperative degree in business informatics \
+with a focus on application development."""
 
-# Spalten unter dem Namen in der Kopfgrafik
-[[header.facts]]
-label = "Focus"
-value = "Backend and server security"
+[[header.links]]
+label = "henry-lge.me"
+url   = "https://henry-lge.me"
 
-[[header.facts]]
-label = "Main languages"
-value = "Java, Swift, Rust"
-
-[[header.facts]]
-label = "Studies"
-value = "Business informatics"
+[[header.links]]
+label = "moonprotect.com"
+url   = "https://moonprotect.com"
 
 # Farben der Kopfgrafik, je einmal für helles und dunkles GitHub-Design
 [theme.light]
@@ -23,73 +22,66 @@ bg     = "f6f8fa"
 border = "d1d9e0"
 title  = "1f2328"
 text   = "59636e"
-accent = "4f46e5"
+accent = "5b3fd9"
 
 [theme.dark]
 bg     = "0d1117"
 border = "3d444d"
 title  = "f0f6fc"
 text   = "9198a1"
-accent = "818cf8"
+accent = "8b7cf6"
 
-[project]
+[[projects]]
 name        = "MoonProtect"
 url         = "https://moonprotect.com"
-description = "Security software for Minecraft servers"
+description = "Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them."
+stack       = ["Java", "Paper / Folia", "Velocity / BungeeCord", "Netty", "Spring Boot", "React", "TypeScript", "MariaDB", "Redis", "Docker", "Kubernetes"]
+items_title = "All eight components"
 
-# Eine Kachel je Modul
-[[project.modules]]
-name = "MoonCheat"
-text = "Multi-version anti-cheat"
+  [[projects.items]]
+  name        = "MoonCheat"
+  description = "Multi-version anti-cheat for movement, combat, world and packet checks"
 
-[[project.modules]]
-name = "MoonCrash"
-text = "Crash and exploit protection"
+  [[projects.items]]
+  name        = "MoonCrash"
+  description = "Protection against crash exploits using packets, frames, items and world lag"
 
-[[project.modules]]
-name = "MoonGuard"
-text = "Anti-bot, captcha, chat filter"
+  [[projects.items]]
+  name        = "MoonGuard"
+  description = "Anti-bot, connection protection, lockdown with captcha, chat filter"
 
-[[project.modules]]
-name = "MoonStaff"
-text = "Reports, punishments, staff mode"
+  [[projects.items]]
+  name        = "MoonStaff"
+  description = "Reports, punishments, vanish, staff mode, 2FA and freeze"
 
-[[project.modules]]
-name = "MoonPerms"
-text = "Permissions with tracks, contexts"
+  [[projects.items]]
+  name        = "MoonPerms"
+  description = "Permission system with hierarchy, tracks and contexts"
 
-[[project.modules]]
-name = "MoonReplay"
-text = "Recording with in-game replay"
+  [[projects.items]]
+  name        = "MoonReplay"
+  description = "Continuous recording with clips for alerts and reports, viewable in game"
 
-[[project.modules]]
-name = "MoonCloud"
-text = "Hosts, balancer, Docker, K8s"
+  [[projects.items]]
+  name        = "MoonCloud"
+  description = "Cloud system with controller, hosts, balancer and Docker/Kubernetes support"
 
-[[project.modules]]
-name = "Web panel"
-text = "Admin panel, Spring and React"
+  [[projects.items]]
+  name        = "Web panel"
+  description = "Staff and admin panel built with Spring Boot and React"
 
-# Eine Karte je Bereich, nur die wichtigsten Technologien. icon = Datei in assets/icons/ ohne .svg.
-# color gilt für hell, color_dark für dunkel (sonst wie color)
 [[stack]]
 area  = "Languages"
-items = [
-  { name = "Java", icon = "openjdk", color = "e76f00" },
-  { name = "Swift", icon = "swift", color = "f05138" },
-  { name = "Rust", icon = "rust", color = "a72145", color_dark = "f07a5a" },
-  { name = "TypeScript", icon = "typescript", color = "3178c6" },
-]
+items = ["Java", "Swift", "Rust", "TypeScript", "C#", "Python", "Kotlin", "PowerShell"]
 
 [[stack]]
-area  = "Frameworks and infrastructure"
-items = [
-  { name = "Spring", icon = "springboot", color = "6db33f" },
-  { name = "React", icon = "react", color = "0891b2", color_dark = "61dafb" },
-  { name = "Docker", icon = "docker", color = "2496ed" },
-  { name = "Kubernetes", icon = "kubernetes", color = "326ce5", color_dark = "5a8bf0" },
-]
+area  = "Frameworks"
+items = ["Spring Boot", "React", "Vite", "Tailwind CSS", "Tauri", ".NET"]
 
-[website]
-label = "henry-lge.me"
-url   = "https://henry-lge.me"
+[[stack]]
+area  = "Data"
+items = ["PostgreSQL", "MySQL / MariaDB", "SQLite", "Redis"]
+
+[[stack]]
+area  = "Infrastructure"
+items = ["Docker", "Kubernetes", "Linux", "Nginx", "Caddy", "GitHub Actions"]

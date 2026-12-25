@@ -30,6 +30,15 @@ LANG = {
     ".astro": "Astro", ".nsi": "NSIS", ".bat": "Batchfile", ".cmd": "Batchfile",
 }
 FILENAMES = {"Dockerfile": "Dockerfile", "CMakeLists.txt": "CMake"}
+COLORS = {  # GitHub-Linguist-Farben
+    "Java": "#b07219", "Kotlin": "#A97BFF", "Python": "#3572A5", "Rust": "#dea584",
+    "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "Swift": "#F05138", "C#": "#178600",
+    "C": "#555555", "C++": "#f34b7d", "PowerShell": "#5391FE", "Shell": "#89e051",
+    "HTML": "#e34c26", "CSS": "#663399", "SCSS": "#c6538c", "SQL": "#e38c00", "PLpgSQL": "#336790",
+    "GLSL": "#5686a5", "Go": "#00ADD8", "PHP": "#4F5D95", "Lua": "#000080", "Vue": "#41b883",
+    "Svelte": "#ff3e00", "Astro": "#ff5a03", "NSIS": "#cccccc", "Batchfile": "#C1F12E",
+    "Dockerfile": "#384d54", "CMake": "#DA3434", "Groovy": "#4298b8", "MDX": "#fcb32c",
+}
 
 
 # ── GitHub-API ──────────────────────────────────────────────────────────────
@@ -174,28 +183,30 @@ def top(data, n):
 
 
 def languages_svg(lines, theme):
-    """Gestapelter Balken in Abstufungen einer Farbe, darunter je Sprache Name und Anteil."""
+    """Gestapelter Balken über die volle Breite, darunter die Legende in drei Spalten."""
     items = top(lines, C["top_languages"])
     total = sum(v for _, v in items) or 1
-    w, h, pad = 840, 128, 40
+    w, pad, cols = 840, 24, 3
     bar_w = w - 2 * pad
-    step = bar_w / len(items)
-    bar, legend, x = [], [], float(pad)
-    for i, (lang, v) in enumerate(items):
+    h = 66 + -(-len(items) // cols) * 28
+    body, x = [], float(pad)
+    for lang, v in items:
         part = bar_w * v / total
-        fill = f'fill="#{theme["text"]}" fill-opacity="0.35"' if lang == "Other" else (
-            f'fill="#{theme["accent"]}" fill-opacity="{max(0.25, 1 - i * 0.17):.2f}"')
-        bar.append(f'<rect x="{x:.2f}" y="32" width="{max(part - 2, 1):.2f}" height="10" {fill}/>')
+        body.append(f'<rect x="{x:.2f}" y="24" width="{part:.2f}" height="12" fill="{COLORS.get(lang, "#8b949e")}"/>')
         x += part
-        lx = pad + i * step
-        legend.append(f'<rect x="{lx:.1f}" y="69" width="10" height="10" rx="2" {fill}/>'
-                      f'<text x="{lx + 17:.1f}" y="79" font-size="14" fill="#{theme["text"]}">{escape(lang)}</text>'
-                      f'<text x="{lx + 17:.1f}" y="101" font-size="17" font-weight="600" fill="#{theme["title"]}">'
-                      f'{100 * v / total:.1f}%</text>')
+    legend = []
+    for i, (lang, v) in enumerate(items):
+        cx, cy = pad + (i % cols) * 272, 70 + (i // cols) * 28
+        legend.append(f'<circle cx="{cx + 6}" cy="{cy - 5}" r="6" fill="{COLORS.get(lang, "#8b949e")}"/>'
+                      f'<text x="{cx + 20}" y="{cy}" font-size="15" fill="#{theme["title"]}">{escape(lang)}'
+                      f'<tspan dx="8" fill="#{theme["text"]}">{100 * v / total:.1f}%</tspan></text>')
     nl = "\n"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="#{theme["bg"]}" stroke="#{theme["border"]}"/>
-{nl.join(bar)}
+<clipPath id="bar"><rect x="{pad}" y="24" width="{bar_w}" height="12" rx="6"/></clipPath>
+<g clip-path="url(#bar)">
+{nl.join(body)}
+</g>
 {nl.join(legend)}
 </svg>
 '''

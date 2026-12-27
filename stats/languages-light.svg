@@ -2,18 +2,18 @@
 <rect x="0.5" y="0.5" width="839" height="149" rx="8" fill="#f6f8fa" stroke="#d1d9e0"/>
 <clipPath id="bar"><rect x="24" y="24" width="792" height="12" rx="6"/></clipPath>
 <g clip-path="url(#bar)">
-<rect x="24.00" y="24" width="320.77" height="12" fill="#b07219"/>
-<rect x="344.77" y="24" width="263.55" height="12" fill="#F05138"/>
-<rect x="608.32" y="24" width="62.89" height="12" fill="#dea584"/>
-<rect x="671.21" y="24" width="41.52" height="12" fill="#3178c6"/>
-<rect x="712.73" y="24" width="26.31" height="12" fill="#178600"/>
-<rect x="739.05" y="24" width="24.10" height="12" fill="#e34c26"/>
-<rect x="763.15" y="24" width="17.88" height="12" fill="#3572A5"/>
-<rect x="781.03" y="24" width="8.27" height="12" fill="#f1e05a"/>
-<rect x="789.29" y="24" width="26.71" height="12" fill="#8b949e"/>
+<rect x="24.00" y="24" width="319.61" height="12" fill="#b07219"/>
+<rect x="343.61" y="24" width="265.32" height="12" fill="#F05138"/>
+<rect x="608.92" y="24" width="62.66" height="12" fill="#dea584"/>
+<rect x="671.58" y="24" width="41.37" height="12" fill="#3178c6"/>
+<rect x="712.95" y="24" width="26.22" height="12" fill="#178600"/>
+<rect x="739.17" y="24" width="24.01" height="12" fill="#e34c26"/>
+<rect x="763.19" y="24" width="17.97" height="12" fill="#3572A5"/>
+<rect x="781.15" y="24" width="8.24" height="12" fill="#f1e05a"/>
+<rect x="789.39" y="24" width="26.61" height="12" fill="#8b949e"/>
 </g>
-<circle cx="30" cy="65" r="6" fill="#b07219"/><text x="44" y="70" font-size="15" fill="#1f2328">Java<tspan dx="8" fill="#59636e">40.5%</tspan></text>
-<circle cx="302" cy="65" r="6" fill="#F05138"/><text x="316" y="70" font-size="15" fill="#1f2328">Swift<tspan dx="8" fill="#59636e">33.3%</tspan></text>
+<circle cx="30" cy="65" r="6" fill="#b07219"/><text x="44" y="70" font-size="15" fill="#1f2328">Java<tspan dx="8" fill="#59636e">40.4%</tspan></text>
+<circle cx="302" cy="65" r="6" fill="#F05138"/><text x="316" y="70" font-size="15" fill="#1f2328">Swift<tspan dx="8" fill="#59636e">33.5%</tspan></text>
 <circle cx="574" cy="65" r="6" fill="#dea584"/><text x="588" y="70" font-size="15" fill="#1f2328">Rust<tspan dx="8" fill="#59636e">7.9%</tspan></text>
 <circle cx="30" cy="93" r="6" fill="#3178c6"/><text x="44" y="98" font-size="15" fill="#1f2328">TypeScript<tspan dx="8" fill="#59636e">5.2%</tspan></text>
 <circle cx="302" cy="93" r="6" fill="#178600"/><text x="316" y="98" font-size="15" fill="#1f2328">C#<tspan dx="8" fill="#59636e">3.3%</tspan></text>

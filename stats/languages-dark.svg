@@ -2,23 +2,23 @@
 <rect x="0.5" y="0.5" width="839" height="149" rx="8" fill="#0d1117" stroke="#3d444d"/>
 <clipPath id="bar"><rect x="24" y="24" width="792" height="12" rx="6"/></clipPath>
 <g clip-path="url(#bar)">
-<rect x="24.00" y="24" width="301.46" height="12" fill="#b07219"/>
-<rect x="325.46" y="24" width="259.59" height="12" fill="#F05138"/>
-<rect x="585.06" y="24" width="76.66" height="12" fill="#dea584"/>
-<rect x="661.71" y="24" width="51.52" height="12" fill="#3178c6"/>
-<rect x="713.24" y="24" width="25.24" height="12" fill="#e34c26"/>
-<rect x="738.47" y="24" width="24.73" height="12" fill="#178600"/>
-<rect x="763.20" y="24" width="16.97" height="12" fill="#3572A5"/>
-<rect x="780.17" y="24" width="9.30" height="12" fill="#00ADD8"/>
-<rect x="789.48" y="24" width="26.52" height="12" fill="#8b949e"/>
+<rect x="24.00" y="24" width="282.19" height="12" fill="#b07219"/>
+<rect x="306.19" y="24" width="251.24" height="12" fill="#F05138"/>
+<rect x="557.43" y="24" width="90.51" height="12" fill="#dea584"/>
+<rect x="647.95" y="24" width="70.43" height="12" fill="#3178c6"/>
+<rect x="718.37" y="24" width="23.62" height="12" fill="#e34c26"/>
+<rect x="742.00" y="24" width="23.15" height="12" fill="#178600"/>
+<rect x="765.15" y="24" width="16.07" height="12" fill="#3572A5"/>
+<rect x="781.22" y="24" width="8.71" height="12" fill="#00ADD8"/>
+<rect x="789.92" y="24" width="26.08" height="12" fill="#8b949e"/>
 </g>
-<circle cx="30" cy="65" r="6" fill="#b07219"/><text x="44" y="70" font-size="15" fill="#f0f6fc">Java<tspan dx="8" fill="#9198a1">38.1%</tspan></text>
-<circle cx="302" cy="65" r="6" fill="#F05138"/><text x="316" y="70" font-size="15" fill="#f0f6fc">Swift<tspan dx="8" fill="#9198a1">32.8%</tspan></text>
-<circle cx="574" cy="65" r="6" fill="#dea584"/><text x="588" y="70" font-size="15" fill="#f0f6fc">Rust<tspan dx="8" fill="#9198a1">9.7%</tspan></text>
-<circle cx="30" cy="93" r="6" fill="#3178c6"/><text x="44" y="98" font-size="15" fill="#f0f6fc">TypeScript<tspan dx="8" fill="#9198a1">6.5%</tspan></text>
-<circle cx="302" cy="93" r="6" fill="#e34c26"/><text x="316" y="98" font-size="15" fill="#f0f6fc">HTML<tspan dx="8" fill="#9198a1">3.2%</tspan></text>
-<circle cx="574" cy="93" r="6" fill="#178600"/><text x="588" y="98" font-size="15" fill="#f0f6fc">C#<tspan dx="8" fill="#9198a1">3.1%</tspan></text>
-<circle cx="30" cy="121" r="6" fill="#3572A5"/><text x="44" y="126" font-size="15" fill="#f0f6fc">Python<tspan dx="8" fill="#9198a1">2.1%</tspan></text>
-<circle cx="302" cy="121" r="6" fill="#00ADD8"/><text x="316" y="126" font-size="15" fill="#f0f6fc">Go<tspan dx="8" fill="#9198a1">1.2%</tspan></text>
+<circle cx="30" cy="65" r="6" fill="#b07219"/><text x="44" y="70" font-size="15" fill="#f0f6fc">Java<tspan dx="8" fill="#9198a1">35.6%</tspan></text>
+<circle cx="302" cy="65" r="6" fill="#F05138"/><text x="316" y="70" font-size="15" fill="#f0f6fc">Swift<tspan dx="8" fill="#9198a1">31.7%</tspan></text>
+<circle cx="574" cy="65" r="6" fill="#dea584"/><text x="588" y="70" font-size="15" fill="#f0f6fc">Rust<tspan dx="8" fill="#9198a1">11.4%</tspan></text>
+<circle cx="30" cy="93" r="6" fill="#3178c6"/><text x="44" y="98" font-size="15" fill="#f0f6fc">TypeScript<tspan dx="8" fill="#9198a1">8.9%</tspan></text>
+<circle cx="302" cy="93" r="6" fill="#e34c26"/><text x="316" y="98" font-size="15" fill="#f0f6fc">HTML<tspan dx="8" fill="#9198a1">3.0%</tspan></text>
+<circle cx="574" cy="93" r="6" fill="#178600"/><text x="588" y="98" font-size="15" fill="#f0f6fc">C#<tspan dx="8" fill="#9198a1">2.9%</tspan></text>
+<circle cx="30" cy="121" r="6" fill="#3572A5"/><text x="44" y="126" font-size="15" fill="#f0f6fc">Python<tspan dx="8" fill="#9198a1">2.0%</tspan></text>
+<circle cx="302" cy="121" r="6" fill="#00ADD8"/><text x="316" y="126" font-size="15" fill="#f0f6fc">Go<tspan dx="8" fill="#9198a1">1.1%</tspan></text>
 <circle cx="574" cy="121" r="6" fill="#8b949e"/><text x="588" y="126" font-size="15" fill="#f0f6fc">Other<tspan dx="8" fill="#9198a1">3.3%</tspan></text>
 </svg>

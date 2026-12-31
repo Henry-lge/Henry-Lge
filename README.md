@@ -1,24 +1,17 @@
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Henry, Software developer · Business informatics student">
-</picture>
-</p>
+<picture><source media="(max-width: 640px)" srcset="assets/hero-narrow.svg"><img src="assets/hero.svg" width="100%" alt="Henry. role: Software developer. study: Business informatics, cooperative degree. builds: Java servers, native iOS apps. merged: 47 pull requests in 17 open source projects. web: henry-lge.me"></picture>
 
-I build server software in Java and native iOS apps in Swift. My main project is [MoonProtect](https://moonprotect.com). I am also doing a cooperative degree in business informatics with a focus on application development.
+<p align="center"><a href="https://henry-lge.me"><code>henry-lge.me</code></a> · <a href="https://moonprotect.com"><code>moonprotect.com</code></a></p>
 
-[henry-lge.me](https://henry-lge.me) · [moonprotect.com](https://moonprotect.com)
+<h3><picture><source media="(max-width: 640px)" srcset="assets/heading-projects-narrow.svg"><img src="assets/heading-projects.svg" width="100%" alt="Projects"></picture></h3>
 
-## Projects
+<a href="https://github.com/Henry-lge/LumenView"><picture><source media="(max-width: 640px)" srcset="assets/project-lumenview-narrow.svg"><img src="assets/project-lumenview.svg" width="100%" alt="LumenView: Desktop interface for trading with MetaTrader 5 brokers: live charts, orders, analysis and Pine Script."></picture></a>
 
-### [MoonProtect](https://moonprotect.com)
+<a href="https://moonprotect.com"><picture><source media="(max-width: 640px)" srcset="assets/project-moonprotect-narrow.svg"><img src="assets/project-moonprotect.svg" width="100%" alt="MoonProtect: Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them. Built with Java, Paper / Folia, Velocity / BungeeCord, Netty, Spring Boot, React, TypeScript, MariaDB, Redis, Docker, Kubernetes."></picture></a>
 
-Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them.
-
-`Java` `Paper / Folia` `Velocity / BungeeCord` `Netty` `Spring Boot` `React` `TypeScript` `MariaDB` `Redis` `Docker` `Kubernetes`
+<a href="https://github.com/Henry-lge/lumenview-plugins"><picture><source media="(max-width: 640px)" srcset="assets/project-lumenview-plugins-narrow.svg"><img src="assets/project-lumenview-plugins.svg" width="100%" alt="lumenview-plugins: Indicators, strategies and Python plugins for LumenView."></picture></a>
 
 <details>
-<summary>All eight components</summary>
+<summary>MoonProtect: all eight components</summary>
 
 | Component | What it does |
 | --- | --- |
@@ -33,22 +26,20 @@ Security and operations software for Minecraft servers: anti-cheat, exploit prot
 
 </details>
 
-## Stack
+<h3><picture><source media="(max-width: 640px)" srcset="assets/heading-stack-narrow.svg"><img src="assets/heading-stack.svg" width="100%" alt="Stack"></picture></h3>
 
-| Area | Technologies |
-| --- | --- |
-| **Languages** | Java, Swift, Rust, TypeScript, C#, Python, Kotlin, PowerShell |
-| **Frameworks** | Spring Boot, React, Vite, Tailwind CSS, Tauri, .NET |
-| **Data** | PostgreSQL, MySQL / MariaDB, SQLite, Redis |
-| **Infrastructure** | Docker, Kubernetes, Linux, Nginx, Caddy, GitHub Actions |
+<picture><source media="(max-width: 640px)" srcset="assets/stack-narrow.svg"><img src="assets/stack.svg" width="100%" alt="Stack. Languages: Java, Swift, Rust, TypeScript, C#, Python, Kotlin, PowerShell. Frameworks: Spring Boot, React, Vite, Tailwind CSS, Tauri, .NET. Data: PostgreSQL, MySQL / MariaDB, SQLite, Redis. Infrastructure: Docker, Kubernetes, Linux, Nginx, Caddy, GitHub Actions."></picture>
 
-## Code by language
+<h3><picture><source media="(max-width: 640px)" srcset="assets/heading-open-source-narrow.svg"><img src="assets/heading-open-source.svg" width="100%" alt="Open source"></picture></h3>
 
-<p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="stats/languages-dark.svg">
-  <img src="stats/languages-light.svg" width="100%" alt="Share of lines per programming language in my commits">
-</picture>
-</p>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Amerged%20is%3Apublic%20author%3AHenry-lge%20-user%3AHenry-lge%20-user%3AMoonProtect-com"><picture><source media="(max-width: 640px)" srcset="assets/open-source-narrow.svg"><img src="assets/open-source.svg" width="100%" alt="47 merged pull requests in 17 projects I do not own. Latest: higher-kinded-j/higher-kinded-j #2306 Let a retrying HTTP client choose what to repeat by the decoded error; higher-kinded-j/higher-kinded-j #2304 Report a client status that can never match; transit-audio/transit #1003 score: a looped MIDI clip is written with every repeat (#994); BrianPugh/cyclopts #1293 fix: accept an enum.Flag member with value 0; crazy-goat/xdbg #264 fix(session): name the connected script in the run_command result (#246)"></picture></a>
 
-<p><sub>Share of lines added in my own commits, across public and private repositories. Dependencies and build files are excluded. Updated daily.</sub></p>
+<h3><picture><source media="(max-width: 640px)" srcset="assets/heading-contribution-activity-narrow.svg"><img src="assets/heading-contribution-activity.svg" width="100%" alt="Contribution activity"></picture></h3>
+
+<picture><source media="(max-width: 640px)" srcset="assets/activity-narrow.svg"><img src="assets/activity.svg" width="100%" alt="Contribution graph as a space shooter: 7,089 contributions in the last 12 months."></picture>
+
+<h3><picture><source media="(max-width: 640px)" srcset="assets/heading-code-by-language-narrow.svg"><img src="assets/heading-code-by-language.svg" width="100%" alt="Code by language"></picture></h3>
+
+<picture><source media="(max-width: 640px)" srcset="assets/languages-narrow.svg"><img src="assets/languages.svg" width="100%" alt="Lines in my commits by language: Java 32.2%, Swift 28.6%, Rust 16.0%, TypeScript 11.8%, HTML 2.8%, C# 2.6%, Python 1.8%, Go 1.0%, Other 3.2%"></picture>
+
+<p><sub>Share of lines added in my own commits, across public and private repositories. Dependencies and build files are excluded.</sub></p>

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Erzeugt stats/languages-light.svg und stats/languages-dark.svg – inklusive privater Repos.
+"""Sammelt die Zahlen fürs Profil in stats/data.json, inklusive privater Repos.
 
-Gezeigt wird der Anteil der Sprachen an deinen geschriebenen Zeilen (aus git log --numstat
-deiner Commits), je einmal für das helle und das dunkle GitHub-Design.
+- Anteil der Sprachen an deinen geschriebenen Zeilen (aus git log --numstat deiner Commits)
+- zusammengeführte Pull Requests in öffentlichen Projekten, die dir nicht gehören
+- Beitragsaktivität der letzten zwölf Monate (nur Stufe 0 bis 4 pro Tag)
+
+Die Grafiken zeichnet danach scripts/build_readme.py.
 
 Braucht ein Token mit Lesezugriff auf private Repos in der Umgebungsvariable GH_TOKEN.
 Gibt bewusst keine Repo-Namen aus: Action-Logs eines öffentlichen Repos sind öffentlich.
 Konfiguration: stats.toml. Keine Abhängigkeiten außer git und Python 3.11+.
 """
-import fnmatch, json, os, re, subprocess, sys, tempfile, time, tomllib, urllib.error, urllib.request
-from collections import defaultdict
-from html import escape
+import fnmatch, json, os, re, subprocess, sys, tempfile, time, tomllib, urllib.error, urllib.parse, urllib.request
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -169,58 +171,73 @@ def collect(repos, workdir):
     return used, lines, commits, skipped
 
 
-# ── SVG ─────────────────────────────────────────────────────────────────────
-C = CFG["cards"]
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
+# ── Pull Requests und Aktivität ─────────────────────────────────────────────
+def pull_requests(login):
+    """Nur öffentliche Projekte (is:public), damit kein privater Repo-Name ins Profil gerät."""
+    own = " ".join(f"-user:{o}" for o in CFG["repos"]["owners"])
+    query = f"is:pr is:merged is:public author:{login} {own}"
+    items, page = [], 1
+    while True:  # die Suche liefert höchstens 1000 Treffer
+        d = api("/search/issues?" + urllib.parse.urlencode({"q": query, "per_page": 100, "page": page}))
+        items += d["items"]
+        if len(d["items"]) < 100 or page == 10:
+            break
+        page += 1
+    items.sort(key=lambda i: i["pull_request"]["merged_at"], reverse=True)
+    repo = lambda i: i["repository_url"].split("/repos/")[1]
+    return {
+        "query": query, "total": d["total_count"],
+        "repos": [{"repo": r, "count": c} for r, c in Counter(map(repo, items)).most_common()],
+        "latest": [{"repo": repo(i), "number": i["number"], "title": i["title"]} for i in items[:10]],
+    }
 
 
-def top(data, n):
-    items = sorted(data.items(), key=lambda x: -x[1])
-    head, rest = items[:n], sum(v for _, v in items[n:])
+def activity(login):
+    query = """query($login: String!) { user(login: $login) { contributionsCollection { contributionCalendar {
+      totalContributions weeks { contributionDays { weekday contributionLevel } } } } } }"""
+    d, _ = fetch(urllib.request.Request(
+        "https://api.github.com/graphql", json.dumps({"query": query, "variables": {"login": login}}).encode(),
+        {"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"}))
+    if d.get("errors"):
+        sys.exit("Beitragsaktivität nicht lesbar: " + d["errors"][0].get("type", "unbekannter Fehler"))
+    cal = d["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    levels = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
+    weeks = []
+    for w in cal["weeks"]:
+        col = [-1] * 7  # -1 = Tag liegt außerhalb des Zeitraums
+        for day in w["contributionDays"]:
+            col[day["weekday"]] = levels.index(day["contributionLevel"])
+        weeks.append(col)
+    return cal["totalContributions"], weeks
+
+
+def language_shares(lines):
+    items = sorted(lines.items(), key=lambda x: -x[1])
+    count = CFG["cards"]["top_languages"]
+    head, rest = items[:count], sum(v for _, v in items[count:])
     if rest:
         head.append(("Other", rest))
-    return head
-
-
-def languages_svg(lines, theme):
-    """Gestapelter Balken über die volle Breite, darunter die Legende in drei Spalten."""
-    items = top(lines, C["top_languages"])
-    total = sum(v for _, v in items) or 1
-    w, pad, cols = 840, 24, 3
-    bar_w = w - 2 * pad
-    h = 66 + -(-len(items) // cols) * 28
-    body, x = [], float(pad)
-    for lang, v in items:
-        part = bar_w * v / total
-        body.append(f'<rect x="{x:.2f}" y="24" width="{part:.2f}" height="12" fill="{COLORS.get(lang, "#8b949e")}"/>')
-        x += part
-    legend = []
-    for i, (lang, v) in enumerate(items):
-        cx, cy = pad + (i % cols) * 272, 70 + (i // cols) * 28
-        legend.append(f'<circle cx="{cx + 6}" cy="{cy - 5}" r="6" fill="{COLORS.get(lang, "#8b949e")}"/>'
-                      f'<text x="{cx + 20}" y="{cy}" font-size="15" fill="#{theme["title"]}">{escape(lang)}'
-                      f'<tspan dx="8" fill="#{theme["text"]}">{100 * v / total:.1f}%</tspan></text>')
-    nl = "\n"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
-<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="8" fill="#{theme["bg"]}" stroke="#{theme["border"]}"/>
-<clipPath id="bar"><rect x="{pad}" y="24" width="{bar_w}" height="12" rx="6"/></clipPath>
-<g clip-path="url(#bar)">
-{nl.join(body)}
-</g>
-{nl.join(legend)}
-</svg>
-'''
+    total = sum(lines.values())
+    return [{"name": k, "share": round(100 * v / total, 1), "color": COLORS.get(k, "#8b949e")} for k, v in head]
 
 
 def main():
+    login = api("/user")["login"]
+    prs = pull_requests(login)
+    contributions, weeks = activity(login)
     repos = list_repos()
     with tempfile.TemporaryDirectory() as tmp:
         used, lines, commits, skipped = collect(repos, tmp)
     out = ROOT / "stats"
     out.mkdir(exist_ok=True)
-    for name in ("light", "dark"):
-        (out / f"languages-{name}.svg").write_text(languages_svg(lines, C[name]), encoding="utf-8")
-    print(f"{len(used)} Repos, {commits} Commits, {sum(lines.values())} Zeilen, {skipped} Großcommits übersprungen")
+    data = {"login": login, "languages": language_shares(lines), "pull_requests": prs,
+            "contributions": contributions, "weeks": weeks}
+    # Listen von Zahlen einzeilig, damit die täglichen Diffs lesbar bleiben
+    raw = re.sub(r"\[\s+(-?\d[\d,\s-]*?)\s+\]", lambda m: "[" + re.sub(r"\s+", " ", m[1]) + "]",
+                 json.dumps(data, indent=2, ensure_ascii=False))
+    (out / "data.json").write_text(raw + "\n", encoding="utf-8")
+    print(f"{len(used)} Repos, {commits} Commits, {sum(lines.values())} Zeilen, {skipped} Großcommits übersprungen, "
+          f"{prs['total']} Pull Requests")
 
 
 if __name__ == "__main__":

@@ -19,9 +19,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.STATS_TOKEN }}
         run: python3 scripts/github_stats.py
+      - name: Grafiken neu zeichnen
+        run: python3 scripts/build_readme.py
       - name: Commit
         run: |
-          git add stats/
+          git add README.md assets/ stats/
           git diff --cached --quiet && exit 0
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"

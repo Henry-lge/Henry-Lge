@@ -1,0 +1,176 @@
+{
+  "login": "Henry-lge",
+  "languages": [
+    {
+      "name": "Java",
+      "share": 31.7,
+      "color": "#b07219"
+    },
+    {
+      "name": "Swift",
+      "share": 28.9,
+      "color": "#F05138"
+    },
+    {
+      "name": "Rust",
+      "share": 16.2,
+      "color": "#dea584"
+    },
+    {
+      "name": "TypeScript",
+      "share": 11.9,
+      "color": "#3178c6"
+    },
+    {
+      "name": "HTML",
+      "share": 2.8,
+      "color": "#e34c26"
+    },
+    {
+      "name": "C#",
+      "share": 2.6,
+      "color": "#178600"
+    },
+    {
+      "name": "Python",
+      "share": 1.8,
+      "color": "#3572A5"
+    },
+    {
+      "name": "Go",
+      "share": 1.0,
+      "color": "#00ADD8"
+    },
+    {
+      "name": "Other",
+      "share": 3.1,
+      "color": "#8b949e"
+    }
+  ],
+  "pull_requests": {
+    "query": "is:pr is:merged is:public author:Henry-lge -user:Henry-lge -org:MoonProtect-com",
+    "total": 47,
+    "repos": [
+      {
+        "repo": "higher-kinded-j/higher-kinded-j",
+        "count": 13
+      },
+      {
+        "repo": "manticorephp/compiler",
+        "count": 9
+      },
+      {
+        "repo": "tomas/needle",
+        "count": 4
+      },
+      {
+        "repo": "GekkGo/gekkzero",
+        "count": 3
+      },
+      {
+        "repo": "luskaner/ageServer",
+        "count": 3
+      },
+      {
+        "repo": "crazy-goat/xdbg",
+        "count": 2
+      },
+      {
+        "repo": "redhat-et/ripwire",
+        "count": 2
+      },
+      {
+        "repo": "chyrp/chyrp",
+        "count": 2
+      },
+      {
+        "repo": "transit-audio/transit",
+        "count": 1
+      },
+      {
+        "repo": "BrianPugh/cyclopts",
+        "count": 1
+      },
+      {
+        "repo": "brekkylab/backlot",
+        "count": 1
+      },
+      {
+        "repo": "chrj/prometheus-dnssec-exporter",
+        "count": 1
+      },
+      {
+        "repo": "fastavro/fastavro",
+        "count": 1
+      },
+      {
+        "repo": "jest-community/eslint-plugin-jest",
+        "count": 1
+      },
+      {
+        "repo": "joernio/joern",
+        "count": 1
+      },
+      {
+        "repo": "vprusso/toqito",
+        "count": 1
+      },
+      {
+        "repo": "TheEgghead86/ProgIII",
+        "count": 1
+      }
+    ],
+    "latest": [
+      {
+        "repo": "higher-kinded-j/higher-kinded-j",
+        "number": 2306,
+        "title": "Let a retrying HTTP client choose what to repeat by the decoded error"
+      },
+      {
+        "repo": "higher-kinded-j/higher-kinded-j",
+        "number": 2304,
+        "title": "Report a client status that can never match"
+      },
+      {
+        "repo": "transit-audio/transit",
+        "number": 1003,
+        "title": "score: a looped MIDI clip is written with every repeat (#994)"
+      },
+      {
+        "repo": "BrianPugh/cyclopts",
+        "number": 1293,
+        "title": "fix: accept an enum.Flag member with value 0"
+      },
+      {
+        "repo": "crazy-goat/xdbg",
+        "number": 264,
+        "title": "fix(session): name the connected script in the run_command result (#246)"
+      },
+      {
+        "repo": "GekkGo/gekkzero",
+        "number": 109,
+        "title": "Explain and test which sample p50 and p99 pick"
+      },
+      {
+        "repo": "GekkGo/gekkzero",
+        "number": 108,
+        "title": "Test that invalid UTF-8 in a JSONL trace is reported with its line"
+      },
+      {
+        "repo": "redhat-et/ripwire",
+        "number": 1179,
+        "title": "test: a file name that is not valid UTF-8 was gated nowhere"
+      },
+      {
+        "repo": "redhat-et/ripwire",
+        "number": 1181,
+        "title": "test: SystemVerilog was never fed hostile input with the grammar on"
+      },
+      {
+        "repo": "brekkylab/backlot",
+        "number": 2181,
+        "title": "jira: /rest/api/2 serves descriptions and comment bodies as text, with every link under /rest/api/2"
+      }
+    ]
+  }
+}

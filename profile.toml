@@ -2,11 +2,29 @@
 
 [header]
 name     = "Henry"
-subtitle = "Software developer · Business informatics student"
-intro    = """
-I build server software in Java and native iOS apps in Swift. My main project is \
-[MoonProtect](https://moonprotect.com). I am also doing a cooperative degree in business informatics \
-with a focus on application development."""
+window   = "henry@github: ~"
+avatar   = "assets/avatar.png"   # quadratisches Bild, einfach austauschen
+
+# Zeilen neben dem Bild. {merged} und {repos} kommen täglich frisch aus stats/data.json.
+[[header.info]]
+key   = "role"
+value = "Software developer"
+
+[[header.info]]
+key   = "study"
+value = "Business informatics, cooperative degree"
+
+[[header.info]]
+key   = "builds"
+value = "Java servers, native iOS apps"
+
+[[header.info]]
+key   = "merged"
+value = "{merged} pull requests in {repos} open source projects"
+
+[[header.info]]
+key   = "web"
+value = "henry-lge.me"
 
 [[header.links]]
 label = "henry-lge.me"
@@ -16,27 +34,38 @@ url   = "https://henry-lge.me"
 label = "moonprotect.com"
 url   = "https://moonprotect.com"
 
-# Farben der Kopfgrafik, je einmal für helles und dunkles GitHub-Design
-[theme.light]
-bg     = "f6f8fa"
-border = "d1d9e0"
-title  = "1f2328"
-text   = "59636e"
-accent = "5b3fd9"
+# Farben aller Terminal-Fenster
+[theme]
+panel  = "0d151a"
+head   = "111c22"
+line   = "1e2d35"
+ink    = "f0f6fc"
+text   = "c3ced6"
+dim    = "8a9aa5"
+green  = "34d399"
+blue   = "38bdf8"
+yellow = "fbbf24"
+red    = "f87171"
+pink   = "f472b6"
+violet = "a78bfa"
 
-[theme.dark]
-bg     = "0d1117"
-border = "3d444d"
-title  = "f0f6fc"
-text   = "9198a1"
-accent = "8b7cf6"
+# Ein Projekt = ein Eintrag. Pflicht sind nur name und description. Optional:
+# url, language, status ("live", "public", "planned"), stack, items_title + items (Tabelle zum Aufklappen).
+[[projects]]
+name        = "LumenView"
+url         = "https://github.com/Henry-lge/LumenView"
+language    = "TypeScript"
+status      = "public"
+description = "Desktop interface for trading with MetaTrader 5 brokers: live charts, orders, analysis and Pine Script."
 
 [[projects]]
 name        = "MoonProtect"
 url         = "https://moonprotect.com"
+language    = "Java"
+status      = "live"
 description = "Security and operations software for Minecraft servers: anti-cheat, exploit protection and the tools a server team needs to run them."
 stack       = ["Java", "Paper / Folia", "Velocity / BungeeCord", "Netty", "Spring Boot", "React", "TypeScript", "MariaDB", "Redis", "Docker", "Kubernetes"]
-items_title = "All eight components"
+items_title = "MoonProtect: all eight components"
 
   [[projects.items]]
   name        = "MoonCheat"
@@ -69,6 +98,13 @@ items_title = "All eight components"
   [[projects.items]]
   name        = "Web panel"
   description = "Staff and admin panel built with Spring Boot and React"
+
+[[projects]]
+name        = "lumenview-plugins"
+url         = "https://github.com/Henry-lge/lumenview-plugins"
+language    = "Python"
+status      = "public"
+description = "Indicators, strategies and Python plugins for LumenView."
 
 [[stack]]
 area  = "Languages"

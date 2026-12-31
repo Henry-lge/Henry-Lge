@@ -32,10 +32,14 @@
 
 <h3><picture><source media="(max-width: 640px)" srcset="assets/heading-open-source-narrow.svg"><img src="assets/heading-open-source.svg" width="100%" alt="Open source"></picture></h3>
 
-<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Amerged%20is%3Apublic%20author%3AHenry-lge%20-user%3AHenry-lge%20-org%3AMoonProtect-com"><picture><source media="(max-width: 640px)" srcset="assets/open-source-narrow.svg"><img src="assets/open-source.svg" width="100%" alt="47 merged pull requests in 17 projects I do not own. Latest: higher-kinded-j/higher-kinded-j #2306 Let a retrying HTTP client choose what to repeat by the decoded error; higher-kinded-j/higher-kinded-j #2304 Report a client status that can never match; transit-audio/transit #1003 score: a looped MIDI clip is written with every repeat (#994); BrianPugh/cyclopts #1293 fix: accept an enum.Flag member with value 0; crazy-goat/xdbg #264 fix(session): name the connected script in the run_command result (#246)"></picture></a>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Amerged%20is%3Apublic%20author%3AHenry-lge%20-user%3AHenry-lge%20-user%3AMoonProtect-com"><picture><source media="(max-width: 640px)" srcset="assets/open-source-narrow.svg"><img src="assets/open-source.svg" width="100%" alt="47 merged pull requests in 17 projects I do not own. Latest: higher-kinded-j/higher-kinded-j #2306 Let a retrying HTTP client choose what to repeat by the decoded error; higher-kinded-j/higher-kinded-j #2304 Report a client status that can never match; transit-audio/transit #1003 score: a looped MIDI clip is written with every repeat (#994); BrianPugh/cyclopts #1293 fix: accept an enum.Flag member with value 0; crazy-goat/xdbg #264 fix(session): name the connected script in the run_command result (#246)"></picture></a>
+
+<h3><picture><source media="(max-width: 640px)" srcset="assets/heading-contribution-activity-narrow.svg"><img src="assets/heading-contribution-activity.svg" width="100%" alt="Contribution activity"></picture></h3>
+
+<picture><source media="(max-width: 640px)" srcset="assets/activity-narrow.svg"><img src="assets/activity.svg" width="100%" alt="Contribution graph as a space shooter: 7,089 contributions in the last 12 months."></picture>
 
 <h3><picture><source media="(max-width: 640px)" srcset="assets/heading-code-by-language-narrow.svg"><img src="assets/heading-code-by-language.svg" width="100%" alt="Code by language"></picture></h3>
 
-<picture><source media="(max-width: 640px)" srcset="assets/languages-narrow.svg"><img src="assets/languages.svg" width="100%" alt="Lines in my commits by language: Java 31.7%, Swift 28.9%, Rust 16.2%, TypeScript 11.9%, HTML 2.8%, C# 2.6%, Python 1.8%, Go 1.0%, Other 3.1%"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/languages-narrow.svg"><img src="assets/languages.svg" width="100%" alt="Lines in my commits by language: Java 32.2%, Swift 28.6%, Rust 16.0%, TypeScript 11.8%, HTML 2.8%, C# 2.6%, Python 1.8%, Go 1.0%, Other 3.2%"></picture>
 
 <p><sub>Share of lines added in my own commits, across public and private repositories. Dependencies and build files are excluded.</sub></p>

@@ -3,9 +3,8 @@
 [header]
 name     = "Henry"
 window   = "henry@github: ~"
-avatar   = "assets/avatar.png"   # quadratisches Bild, einfach austauschen
 
-# Zeilen neben dem Bild. {merged} und {repos} kommen täglich frisch aus stats/data.json.
+# Zeilen unter dem Namen. {merged} und {repos} kommen täglich frisch aus stats/data.json.
 [[header.info]]
 key   = "role"
 value = "Software developer"

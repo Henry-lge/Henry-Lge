@@ -142,29 +142,19 @@ def big_name(x, y, width, max_cell):
 
 
 def hero(w):
-    wide, avatar = w == WIDE, 220 if w == WIDE else 104
-    img = lambda x, y: (f'<clipPath id="a"><rect x="{x}" y="{y}" width="{avatar}" height="{avatar}" rx="8"/></clipPath>'
-                        f'<image x="{x}" y="{y}" width="{avatar}" height="{avatar}" clip-path="url(#a)" href="data:image/png;base64,{b64(H["avatar"])}"/>'
-                        f'<rect x="{x}" y="{y}" width="{avatar}" height="{avatar}" rx="8" fill="none" stroke="{T["green"]}"/>')
-    if wide:
-        x, y, size, step, key_w = 280, 58, 15, 27, 84
-        letters, lh = big_name(x, y, w - x - 28, 18)
-        body, y = img(28, 58) + letters, y + lh + 34
-    else:
-        x, y, size, step, key_w = 20, 54, 13, 21, 68
-        letters, lh = big_name(144, 0, w - 144 - 20, 18)
-        body, y = img(20, 54) + f'<g transform="translate(0 {n(54 + (104 - lh) / 2)})">{letters}</g>', 54 + 104 + 32
+    wide = w == WIDE
+    x, y, size, step, key_w, cell = (28, 64, 15, 27, 92, 22) if wide else (20, 60, 13, 21, 68, 18)
+    body = text(x, y, "$ whoami", "green", size - 1)
+    letters, lh = big_name(x, y + 18, w - 2 * x, cell)
+    body, y = body + letters, y + 18 + lh + (38 if wide else 32)
     for key, value in info_lines():
         body += text(x, y, key, "green", size, True)
         for line in textwrap.wrap(value, chars(w - x - key_w - 20, size)):
             body += text(x + key_w, y, line, "ink", size)
             y += step
     body += "".join(rect(x + i * 26, y - 8, 20, 11, c, 2) for i, c in enumerate(("line", "red", "green", "yellow", "blue", "pink", "violet", "ink")))
-    y += 3
-    if wide:
-        body += text(28, 304, "$ whoami", "green", 14) + text(28, 328, H["name"], "ink", 15, True)
-        body += rect(28 + len(H["name"]) * 9 + 6, 315, 9, 17, "green", 0, ' class="cur"')
-        y = max(y, 332)
+    y += 32
+    body += text(x, y, "$", "green", size - 1) + rect(x + 17, y - 13, 9, 17, "green", 0, ' class="cur"')
     bar = y + 24
     h = bar + 30
     first = H["name"].lower()

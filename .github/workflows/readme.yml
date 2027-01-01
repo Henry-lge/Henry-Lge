@@ -2,7 +2,7 @@ name: Build README
 
 on:
   push:
-    paths: [profile.toml, README.template.md, scripts/build_readme.py, assets/avatar.png]
+    paths: [profile.toml, README.template.md, scripts/build_readme.py]
   workflow_dispatch:
 
 permissions:

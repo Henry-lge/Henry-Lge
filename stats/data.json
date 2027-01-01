@@ -33,7 +33,7 @@
     },
     {
       "name": "Python",
-      "share": 1.8,
+      "share": 1.9,
       "color": "#3572A5"
     },
     {
@@ -49,7 +49,7 @@
   ],
   "pull_requests": {
     "query": "is:pr is:merged is:public author:Henry-lge -user:Henry-lge -user:MoonProtect-com",
-    "total": 47,
+    "total": 49,
     "repos": [
       {
         "repo": "higher-kinded-j/higher-kinded-j",
@@ -70,6 +70,10 @@
       {
         "repo": "luskaner/ageServer",
         "count": 3
+      },
+      {
+        "repo": "floci-io/floci",
+        "count": 2
       },
       {
         "repo": "crazy-goat/xdbg",
@@ -122,6 +126,16 @@
     ],
     "latest": [
       {
+        "repo": "floci-io/floci",
+        "number": 13212,
+        "title": "fix(redshift-data): filter ListStatements by cluster, workgroup and database"
+      },
+      {
+        "repo": "floci-io/floci",
+        "number": 13214,
+        "title": "fix(redshift): report ScheduledActionNotFound for an unknown scheduled action"
+      },
+      {
         "repo": "higher-kinded-j/higher-kinded-j",
         "number": 2306,
         "title": "Let a retrying HTTP client choose what to repeat by the decoded error"
@@ -160,20 +174,10 @@
         "repo": "redhat-et/ripwire",
         "number": 1179,
         "title": "test: a file name that is not valid UTF-8 was gated nowhere"
-      },
-      {
-        "repo": "redhat-et/ripwire",
-        "number": 1181,
-        "title": "test: SystemVerilog was never fed hostile input with the grammar on"
-      },
-      {
-        "repo": "brekkylab/backlot",
-        "number": 2181,
-        "title": "jira: /rest/api/2 serves descriptions and comment bodies as text, with every link under /rest/api/2"
       }
     ]
   },
-  "contributions": 7089,
+  "contributions": 7100,
   "weeks": [
     [0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0],
@@ -227,6 +231,6 @@
     [0, 1, 0, 1, 2, 1, 1],
     [3, 1, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 3, 4, 1, -1, -1]
+    [1, 1, 3, 4, 1, 1, -1]
   ]
 }

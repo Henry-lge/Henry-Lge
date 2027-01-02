@@ -1,4 +1,4 @@
-<picture><source media="(max-width: 640px)" srcset="assets/hero-narrow.svg"><img src="assets/hero.svg" width="100%" alt="Henry. role: Software developer. study: Business informatics, cooperative degree. builds: Java servers, native iOS apps. merged: 49 pull requests in 18 open source projects. web: henry-lge.me"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/hero-narrow.svg"><img src="assets/hero.svg" width="100%" alt="Henry. role: Software developer. study: Business informatics, cooperative degree. builds: Java servers, native iOS apps. merged: 58 pull requests in 19 open source projects. web: henry-lge.me"></picture>
 
 <p align="center"><a href="https://henry-lge.me"><code>henry-lge.me</code></a> · <a href="https://moonprotect.com"><code>moonprotect.com</code></a></p>
 
@@ -32,14 +32,14 @@
 
 <h3><picture><source media="(max-width: 640px)" srcset="assets/heading-open-source-narrow.svg"><img src="assets/heading-open-source.svg" width="100%" alt="Open source"></picture></h3>
 
-<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Amerged%20is%3Apublic%20author%3AHenry-lge%20-user%3AHenry-lge%20-user%3AMoonProtect-com"><picture><source media="(max-width: 640px)" srcset="assets/open-source-narrow.svg"><img src="assets/open-source.svg" width="100%" alt="49 merged pull requests in 18 projects I do not own. Latest: floci-io/floci #13212 fix(redshift-data): filter ListStatements by cluster, workgroup and database; floci-io/floci #13214 fix(redshift): report ScheduledActionNotFound for an unknown scheduled action; higher-kinded-j/higher-kinded-j #2306 Let a retrying HTTP client choose what to repeat by the decoded error; higher-kinded-j/higher-kinded-j #2304 Report a client status that can never match; transit-audio/transit #1003 score: a looped MIDI clip is written with every repeat (#994)"></picture></a>
+<a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr%20is%3Amerged%20is%3Apublic%20author%3AHenry-lge%20-user%3AHenry-lge%20-user%3AMoonProtect-com"><picture><source media="(max-width: 640px)" srcset="assets/open-source-narrow.svg"><img src="assets/open-source.svg" width="100%" alt="58 merged pull requests in 19 projects I do not own. Latest: transit-audio/transit #1004 Extract Chords hears every repeat of a looped MIDI clip (#995); floci-io/floci #13334 fix(cloudfront): serve a custom origin that is an S3 website endpoint; jest-community/eslint-plugin-jest #2113 fix(prefer-spy-on): don&#x27;t autofix logical assignments; GekkGo/gekkzero #118 Test that replay --tier wins over the tier of the trace; GekkGo/gekkzero #117 Test that attack results reach the UrbanNav CSV with their pass or fail"></picture></a>
 
 <h3><picture><source media="(max-width: 640px)" srcset="assets/heading-contribution-activity-narrow.svg"><img src="assets/heading-contribution-activity.svg" width="100%" alt="Contribution activity"></picture></h3>
 
-<picture><source media="(max-width: 640px)" srcset="assets/activity-narrow.svg"><img src="assets/activity.svg" width="100%" alt="Contribution graph as a space shooter: 7,100 contributions in the last 12 months."></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/activity-narrow.svg"><img src="assets/activity.svg" width="100%" alt="Contribution graph as a space shooter: 7,142 contributions in the last 12 months."></picture>
 
 <h3><picture><source media="(max-width: 640px)" srcset="assets/heading-code-by-language-narrow.svg"><img src="assets/heading-code-by-language.svg" width="100%" alt="Code by language"></picture></h3>
 
-<picture><source media="(max-width: 640px)" srcset="assets/languages-narrow.svg"><img src="assets/languages.svg" width="100%" alt="Lines in my commits by language: Java 32.2%, Swift 28.6%, Rust 16.0%, TypeScript 11.8%, HTML 2.8%, C# 2.6%, Python 1.9%, Go 1.0%, Other 3.2%"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/languages-narrow.svg"><img src="assets/languages.svg" width="100%" alt="Lines in my commits by language: Java 31.9%, Swift 28.5%, Rust 16.6%, TypeScript 11.7%, HTML 2.8%, C# 2.6%, Python 1.9%, Go 1.0%, Other 3.2%"></picture>
 
 <p><sub>Share of lines added in my own commits, across public and private repositories. Dependencies and build files are excluded.</sub></p>

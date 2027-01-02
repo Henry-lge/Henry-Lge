@@ -3,22 +3,22 @@
   "languages": [
     {
       "name": "Java",
-      "share": 32.2,
+      "share": 31.9,
       "color": "#b07219"
     },
     {
       "name": "Swift",
-      "share": 28.6,
+      "share": 28.5,
       "color": "#F05138"
     },
     {
       "name": "Rust",
-      "share": 16.0,
+      "share": 16.6,
       "color": "#dea584"
     },
     {
       "name": "TypeScript",
-      "share": 11.8,
+      "share": 11.7,
       "color": "#3178c6"
     },
     {
@@ -49,22 +49,30 @@
   ],
   "pull_requests": {
     "query": "is:pr is:merged is:public author:Henry-lge -user:Henry-lge -user:MoonProtect-com",
-    "total": 49,
+    "total": 58,
     "repos": [
       {
         "repo": "higher-kinded-j/higher-kinded-j",
-        "count": 13
+        "count": 14
       },
       {
         "repo": "manticorephp/compiler",
         "count": 9
       },
       {
+        "repo": "GekkGo/gekkzero",
+        "count": 5
+      },
+      {
         "repo": "tomas/needle",
         "count": 4
       },
       {
-        "repo": "GekkGo/gekkzero",
+        "repo": "floci-io/floci",
+        "count": 3
+      },
+      {
+        "repo": "llmmanorg/llmman",
         "count": 3
       },
       {
@@ -72,7 +80,11 @@
         "count": 3
       },
       {
-        "repo": "floci-io/floci",
+        "repo": "transit-audio/transit",
+        "count": 2
+      },
+      {
+        "repo": "jest-community/eslint-plugin-jest",
         "count": 2
       },
       {
@@ -86,10 +98,6 @@
       {
         "repo": "chyrp/chyrp",
         "count": 2
-      },
-      {
-        "repo": "transit-audio/transit",
-        "count": 1
       },
       {
         "repo": "BrianPugh/cyclopts",
@@ -108,10 +116,6 @@
         "count": 1
       },
       {
-        "repo": "jest-community/eslint-plugin-jest",
-        "count": 1
-      },
-      {
         "repo": "joernio/joern",
         "count": 1
       },
@@ -126,58 +130,58 @@
     ],
     "latest": [
       {
+        "repo": "transit-audio/transit",
+        "number": 1004,
+        "title": "Extract Chords hears every repeat of a looped MIDI clip (#995)"
+      },
+      {
+        "repo": "floci-io/floci",
+        "number": 13334,
+        "title": "fix(cloudfront): serve a custom origin that is an S3 website endpoint"
+      },
+      {
+        "repo": "jest-community/eslint-plugin-jest",
+        "number": 2113,
+        "title": "fix(prefer-spy-on): don't autofix logical assignments"
+      },
+      {
+        "repo": "GekkGo/gekkzero",
+        "number": 118,
+        "title": "Test that replay --tier wins over the tier of the trace"
+      },
+      {
+        "repo": "GekkGo/gekkzero",
+        "number": 117,
+        "title": "Test that attack results reach the UrbanNav CSV with their pass or fail"
+      },
+      {
+        "repo": "llmmanorg/llmman",
+        "number": 1445,
+        "title": "fix(launch): use CODEX_HOME and Kimi's folders inside a sandbox"
+      },
+      {
+        "repo": "higher-kinded-j/higher-kinded-j",
+        "number": 2330,
+        "title": "Let an HTTP client method return a Maybe inside an Either"
+      },
+      {
+        "repo": "llmmanorg/llmman",
+        "number": 1430,
+        "title": "feat(webui): show <br> and common entities in replies as what they stand for"
+      },
+      {
+        "repo": "llmmanorg/llmman",
+        "number": 1426,
+        "title": "feat(cli): say what to type when run or pull has no model"
+      },
+      {
         "repo": "floci-io/floci",
         "number": 13212,
         "title": "fix(redshift-data): filter ListStatements by cluster, workgroup and database"
-      },
-      {
-        "repo": "floci-io/floci",
-        "number": 13214,
-        "title": "fix(redshift): report ScheduledActionNotFound for an unknown scheduled action"
-      },
-      {
-        "repo": "higher-kinded-j/higher-kinded-j",
-        "number": 2306,
-        "title": "Let a retrying HTTP client choose what to repeat by the decoded error"
-      },
-      {
-        "repo": "higher-kinded-j/higher-kinded-j",
-        "number": 2304,
-        "title": "Report a client status that can never match"
-      },
-      {
-        "repo": "transit-audio/transit",
-        "number": 1003,
-        "title": "score: a looped MIDI clip is written with every repeat (#994)"
-      },
-      {
-        "repo": "BrianPugh/cyclopts",
-        "number": 1293,
-        "title": "fix: accept an enum.Flag member with value 0"
-      },
-      {
-        "repo": "crazy-goat/xdbg",
-        "number": 264,
-        "title": "fix(session): name the connected script in the run_command result (#246)"
-      },
-      {
-        "repo": "GekkGo/gekkzero",
-        "number": 109,
-        "title": "Explain and test which sample p50 and p99 pick"
-      },
-      {
-        "repo": "GekkGo/gekkzero",
-        "number": 108,
-        "title": "Test that invalid UTF-8 in a JSONL trace is reported with its line"
-      },
-      {
-        "repo": "redhat-et/ripwire",
-        "number": 1179,
-        "title": "test: a file name that is not valid UTF-8 was gated nowhere"
       }
     ]
   },
-  "contributions": 7100,
+  "contributions": 7142,
   "weeks": [
     [0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0],
@@ -231,6 +235,6 @@
     [0, 1, 0, 1, 2, 1, 1],
     [3, 1, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 3, 4, 1, 1, -1]
+    [1, 1, 3, 4, 1, 1, 1]
   ]
 }
